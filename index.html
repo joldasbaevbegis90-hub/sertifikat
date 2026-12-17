@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E1626">
+<title>Matematika EDU</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0E1626;color:#E6EDF7;font-family:Manrope,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 16px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;gap:12px;align-items:center}
+h1{font-size:22px;margin:0}h2{font-size:20px;margin:0}
+small,.muted{color:#A9B8CF}
+.card{background:#162238;border:1px solid #2A3B5C;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+input{height:52px;border-radius:12px;border:1px solid #4A6190;background:#0E1626;color:#E6EDF7;padding:0 14px;font:inherit}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+button{min-height:52px;border-radius:12px;border:2px solid #22D3EE;background:#22D3EE;color:#06202A;font-family:inherit;font-weight:800;font-size:16px;padding:0 20px;cursor:pointer}
+button.ghost{background:transparent;color:#67E0F2}
+button:disabled{opacity:.6}
+.warn{background:#33290F;color:#F2CF7A;border-radius:12px;padding:14px}
+.locked{color:#A9B8CF;background:#131D31}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="icon-192.png" width="48" height="48" alt="" style="border-radius:13px">
+<div><h1>Matematika EDU</h1><small>Ustoz: Begis Joldasbaev</small></div>
+</header>
+<button id="install" class="ghost" hidden>Telefonga o'rnatish</button>
+<div id="ios" class="warn" hidden>iPhone: Safari'da "Ulashish" → "Bosh ekranga qo'shish" ni bosing.</div>
+<div id="msg" class="warn" role="status" hidden></div>
+<div id="view"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
