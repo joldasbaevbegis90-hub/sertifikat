@@ -36,7 +36,9 @@ const T={
   videos:"Videolar",
   csvBtn:"Excel (CSV) júklep alıw",
   csvHead:["Atı-familiyası","Email","Dizimnen ótken","Abuna pitedi","Jaǵdayı","Qalǵan kún"],
-  csvOn:"Aktiv", csvOff:"Aktiv emes"
+  csvOn:"Aktiv", csvOff:"Aktiv emes",
+  addTopic:"Jańa tema qosıw", tNum:"Tema nomeri (mısalı: 3)", tName:"Tema atı", add:"Qosıw",
+  badTopic:"Tema nomeri (1-99) hám atın jazıń."
 };
 document.documentElement.lang='kaa';
 document.querySelector('header small').textContent=T.title;
@@ -217,6 +219,18 @@ async function teacher(q=''){
       el('button',{textContent:T.videos,onclick:()=>videosEditor(x)}),b);
   });
 
+  const nn=el('input',{type:'number',min:1,max:99,inputMode:'numeric',placeholder:T.tNum});
+  const nt=el('input',{maxLength:150,placeholder:T.tName});
+  const nb=el('button',{textContent:T.add});
+  nb.onclick=async()=>{
+    const n=parseInt(nn.value,10),title=nt.value.trim();
+    if(!(n>=1&&n<=99)||!title) return say(T.badTopic);
+    nb.disabled=true;
+    const r=await db.from('topics').insert({number:n,title,hidden:true}).select();
+    if(r.error||!(r.data||[]).length){nb.disabled=false;return say(T.err+(r.error?r.error.message:T.unchanged));}
+    say('');teacher(search.value);
+  };
+  const addCard=el('div',{className:'card'},el('strong',{textContent:T.addTopic}),nn,nt,nb);
   const csv=el('button',{className:'ghost',textContent:T.csvBtn});
   csv.onclick=()=>downloadCsv(list);
   show(el('h2',{textContent:`${T.students} (${list.length})`}),
@@ -225,7 +239,7 @@ async function teacher(q=''){
       el('span',{textContent:`${T.inactive}: ${list.length-active}`}),
       el('span',{className:soon?'warn':'muted',textContent:`${T.ends7}: ${soon}`})),
     search,box,csv,
-    el('h2',{textContent:T.topics}),...topicCards,
+    el('h2',{textContent:T.topics}),...topicCards,addCard,
     logout());
 }
 if(!window.CONFIG.url||!window.CONFIG.key) say(T.noConfig);
