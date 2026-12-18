@@ -44,14 +44,66 @@ async function home(){
   say('');
   return me.role==='teacher'?teacher():student(me);
 }
+const CARD='background:#162238;color:#E6EDF7;border:1px solid #2A3B5C;border-radius:16px;min-height:0;padding:16px;text-align:left;font-weight:600;font-size:16px';
+const ytId=u=>{u=(u||'').trim();if(!u)return '';if(/^[\w-]{11}$/.test(u))return u;
+  try{const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,'');let id='';
+    if(h==='youtu.be')id=x.pathname.slice(1).split('/')[0];
+    else if(h.endsWith('youtube.com'))id=x.searchParams.get('v')||((x.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)||[])[1]||'');
+    return /^[\w-]{11}$/.test(id)?id:null;}catch{return null;}};
 async function student(me){
   const {data:topics,error}=await db.from('topics').select('*').order('number');
   if(error) say('Xato: '+error.message);
   const days=daysLeft(me.paid_until);
   show(el('h2',{textContent:'Salom, '+me.full_name}),
     el('div',{className:days?'card':'warn',textContent:days?`Obuna: ${days} kun qoldi`:"Obuna faol emas. To'lov chekini ustozga Telegramdan yuboring."}),
-    ...(topics||[]).map(t=>el('div',{className:days?'card':'card locked',textContent:`${days?'':'🔒 '}${t.number}. ${t.title}`})),
+    ...(topics||[]).map(t=>days
+      ?el('button',{style:CARD,textContent:`${t.number}. ${t.title}`,onclick:()=>topicView(t)})
+      :el('div',{className:'card locked',textContent:`🔒 ${t.number}. ${t.title}`})),
     logout());
+}
+async function topicView(t){
+  const {data,error}=await db.from('videos').select('*').eq('topic_number',t.number).order('position');
+  say(error?'Xato: '+error.message:'');
+  const items=(data||[]).map(v=>{
+    const holder=el('div');
+    const b=el('button',{style:CARD,textContent:`▶ ${v.position}. ${v.title||'Video'}`});
+    b.onclick=()=>{
+      if(holder.firstChild){holder.replaceChildren();return;}
+      holder.replaceChildren(el('iframe',{src:`https://www.youtube-nocookie.com/embed/${v.youtube_id}?rel=0`,
+        allow:'fullscreen; picture-in-picture',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin',
+        title:v.title||'Video',style:'width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:8px'}));
+    };
+    return el('div',{},b,holder);
+  });
+  show(el('h2',{textContent:`${t.number}. ${t.title}`}),
+    ...(items.length?items:[el('div',{className:'card muted',textContent:"Videolar tez orada qo'shiladi."})]),
+    el('button',{className:'ghost',textContent:'Orqaga',onclick:home}));
+}
+async function videosEditor(t){
+  const {data,error}=await db.from('videos').select('*').eq('topic_number',t.number);
+  say(error?'Xato: '+error.message:'');
+  const by={};(data||[]).forEach(v=>{by[v.position]=v;});
+  const rows=[1,2,3,4].map(p=>({p,
+    title:el('input',{placeholder:'Video nomi',maxLength:120,value:by[p]?by[p].title:''}),
+    link:el('input',{placeholder:'YouTube havolasi',value:by[p]?'https://youtu.be/'+by[p].youtube_id:''})}));
+  const save=el('button',{textContent:'Saqlash'});
+  save.onclick=async()=>{
+    const up=[],del=[];
+    for(const r of rows){
+      const id=ytId(r.link.value);
+      if(id===null) return say(`Video ${r.p}: havola noto'g'ri.`);
+      if(id) up.push({topic_number:t.number,position:r.p,title:r.title.value.trim(),youtube_id:id}); else del.push(r.p);
+    }
+    save.disabled=true;
+    let e=null;
+    if(up.length) e=(await db.from('videos').upsert(up,{onConflict:'topic_number,position'})).error;
+    if(!e&&del.length) e=(await db.from('videos').delete().eq('topic_number',t.number).in('position',del)).error;
+    save.disabled=false;
+    say(e?'Xato: '+e.message:'Saqlandi.');
+  };
+  show(el('h2',{textContent:`${t.number}. ${t.title}`}),
+    ...rows.map(r=>el('div',{className:'card'},el('strong',{textContent:'Video '+r.p}),r.title,r.link)),
+    save,el('button',{className:'ghost',textContent:'Orqaga',onclick:()=>{say('');teacher();}}));
 }
 const fmt=d=>{const x=new Date(d);return String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+x.getFullYear();};
 const csvCell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
@@ -116,7 +168,8 @@ async function teacher(q=''){
     };
     return el('div',{className:x.hidden?'card locked':'card'},
       el('strong',{textContent:`${x.number}. ${x.title}`}),
-      el('span',{className:'muted',textContent:x.hidden?"Yashirin: o'quvchilar ko'rmaydi":"Ko'rinadi"}),b);
+      el('span',{className:'muted',textContent:x.hidden?"Yashirin: o'quvchilar ko'rmaydi":"Ko'rinadi"}),
+      el('button',{textContent:'Videolar',onclick:()=>videosEditor(x)}),b);
   });
 
   const csv=el('button',{className:'ghost',textContent:'Excel (CSV) yuklab olish'});
