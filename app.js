@@ -38,7 +38,9 @@ const T={
   csvHead:["Atı-familiyası","Email","Dizimnen ótken","Abuna pitedi","Jaǵdayı","Qalǵan kún"],
   csvOn:"Aktiv", csvOff:"Aktiv emes",
   addTopic:"Jańa tema qosıw", tNum:"Tema nomeri (mısalı: 3)", tName:"Tema atı", add:"Qosıw",
-  badTopic:"Tema nomeri (1-99) hám atın jazıń."
+  badTopic:"Tema nomeri (1-99) hám atın jazıń.",
+  edit:"Ózgertiw", del:"Óshiriw",
+  askDel:n=>`«${n}» temasın óshiresiz be? Usı temanıń videoları da óshedi.`
 };
 document.documentElement.lang='kaa';
 document.querySelector('header small').textContent=T.title;
@@ -125,6 +127,22 @@ async function topicView(t){
   show(el('h2',{textContent:`${t.number}. ${t.title}`}),
     ...(items.length?items:[el('div',{className:'card muted',textContent:T.soon})]),
     el('button',{className:'ghost',textContent:T.back,onclick:home}));
+}
+async function topicEditor(x){
+  say('');
+  const nt=el('input',{maxLength:150,value:x.title});
+  const save=el('button',{textContent:T.save});
+  save.onclick=async()=>{
+    const title=nt.value.trim();
+    if(!title) return say(T.badTopic);
+    save.disabled=true;
+    const r=await db.from('topics').update({title}).eq('number',x.number).select();
+    save.disabled=false;
+    if(r.error||!(r.data||[]).length) return say(T.err+(r.error?r.error.message:T.unchanged));
+    x.title=title;say(T.saved);
+  };
+  show(el('h2',{textContent:`${T.topics}: ${x.number}`}),el('div',{className:'card'},el('strong',{textContent:T.tName}),nt),
+    save,el('button',{className:'ghost',textContent:T.back,onclick:()=>{say('');teacher();}}));
 }
 async function videosEditor(t){
   const {data,error}=await db.from('videos').select('*').eq('topic_number',t.number);
@@ -216,7 +234,15 @@ async function teacher(q=''){
     return el('div',{className:x.hidden?'card locked':'card'},
       el('strong',{textContent:`${x.number}. ${x.title}`}),
       el('span',{className:'muted',textContent:x.hidden?T.hiddenTxt:T.visibleTxt}),
-      el('button',{textContent:T.videos,onclick:()=>videosEditor(x)}),b);
+      el('button',{textContent:T.videos,onclick:()=>videosEditor(x)}),
+      el('button',{className:'ghost',textContent:T.edit,onclick:()=>topicEditor(x)}),b,
+      el('button',{className:'ghost',style:'border-color:#F87171;color:#F87171',textContent:T.del,onclick:async e=>{
+        if(!confirm(T.askDel(x.title))) return;
+        e.target.disabled=true;
+        const r=await db.from('topics').delete().eq('number',x.number).select();
+        if(r.error||!(r.data||[]).length){e.target.disabled=false;return say(T.err+(r.error?r.error.message:T.unchanged));}
+        say('');teacher(search.value);
+      }}));
   });
 
   const nn=el('input',{type:'number',min:1,max:99,inputMode:'numeric',placeholder:T.tNum});
