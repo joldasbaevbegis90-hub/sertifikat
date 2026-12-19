@@ -13,8 +13,8 @@ kaa:{
   emailUsed:"Bul email dizimnen ótken. Kiriw bólimine ótiń.",
   profileFail:"Profil júklenbedi: ",
   hello:"Sálem, ",
-  subLeft:n=>`Abuna: ${n} kún qaldı`,
-  subOff:"Abuna aktiv emes. Tólem chegin ustazǵa Telegramnan jiberiń.",
+  subLeft:n=>`Jazılıw: ${n} kún qaldı`,
+  subOff:"Jazılıw aktiv emes. Tólem chegin ustazǵa Telegramnan jiberiń.",
   back:"Artqa",
   soon:"Videolar tez arada qosıladı.",
   vName:"Video atı", vLink:"YouTube siltemesi", vWord:"Video",
@@ -25,9 +25,9 @@ kaa:{
   search:"Atı yamasa email boyınsha izlew",
   none:"Hesh kim tabılmadı.",
   act30:"30 kúnge aktivlestiriw",
-  ask30:n=>`${n}: abunanı 30 kúnge uzaytırasız ba?`,
+  ask30:n=>`${n}: jazılıwdı 30 kúnge uzaytırasız ba?`,
   close:"Jabıw",
-  askClose:n=>`${n}: abunanı házir jabasız ba?`,
+  askClose:n=>`${n}: jazılıwdı házir jabasız ba?`,
   activeLeft:(d,x)=>`Aktiv: ${d} kún qaldı (${x} shekem)`,
   endedOn:x=>`Aktiv emes (${x} de pitken)`,
   unpaid:"Aktiv emes (tólem qılınbaǵan)",
@@ -37,13 +37,13 @@ kaa:{
   hide:"Jasırıw", showT:"Kórsetiw", unchanged:"ózgermedi",
   videos:"Videolar",
   csvBtn:"Excel (CSV) júklep alıw",
-  csvHead:["Atı-familiyası","Email","Dizimnen ótken","Abuna pitedi","Jaǵdayı","Qalǵan kún"],
+  csvHead:["Atı-familiyası","Email","Dizimnen ótken","Jazılıw pitedi","Jaǵdayı","Qalǵan kún"],
   csvOn:"Aktiv", csvOff:"Aktiv emes",
   addTopic:"Jańa tema qosıw", tNum:"Tema nomeri (mısalı: 3)", tNameKaa:"Tema atı (qaraqalpaqsha)", tNameUz:"Tema atı (oʻzbekcha)", add:"Qosıw",
   badTopic:"Tema nomeri (1-99) hám atın jazıń.",
   edit:"Ózgertiw", del:"Óshiriw",
   askDel:n=>`«${n}» temasın óshiresiz be? Usı temanıń videoları da óshedi.`,
-  night:"Túngi rejim", day:"Kúndizgi rejim", sub:"Abuna", daysWord:" kún",
+  night:"Túngi rejim", day:"Kúndizgi rejim", sub:"Jazılıw", daysWord:" kún",
   wTitle:"Milliy sertifikat: matematikadan tayarlıq",
   wText:"Qısqasha video menen tanısıń, soń dizimnen ótiń.",
   introSoon:"Tanıstırıw videosı tez arada qosıladı.",
@@ -242,7 +242,7 @@ function stepGrade(){
   show(bar(0,welcome),el('h2',{textContent:T.gradeQ}),el('span',{className:'muted',textContent:T.gradeHint}),
     el('div',{className:'og'},...GR.map(g=>opt(g,g==='A+'?T.gradeBest:'',R.grade===g,()=>{R.grade=g;stepExam();},true))));
 }
-const FALLBACK_EXAMS=[{code:'unknown',label_uz:'Hali bilmayman',label_kaa:'Entek bilmeymen',exam_from:null,exam_to:null}];
+const FALLBACK_EXAMS=[{code:'unknown',label_uz:'Hali bilmayman',label_kaa:'Ele bilmeymen',exam_from:null,exam_to:null}];
 async function loadExams(){const r=await db.from('exam_dates').select('*').order('sort');return (r.data&&r.data.length)?r.data:FALLBACK_EXAMS;}
 const examLabel=x=>L==='uz'?x.label_uz:x.label_kaa;
 const examDates=x=>x.exam_from?`${fmt(x.exam_from).slice(0,5)} – ${fmt(x.exam_to||x.exam_from).slice(0,5)}`:'';
