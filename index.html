@@ -54,6 +54,36 @@ button.opt small{font-weight:400;font-size:13px;color:var(--m)}
 .ph b{background:var(--bg);border:1px solid var(--br);border-radius:14px;height:50px;padding:0 12px;display:flex;align-items:center;font-weight:600;flex:none}
 label.ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13px;color:var(--m)}
 input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--a);padding:0}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{50%{transform:scale(1.04)}}
+button{transition:transform .12s ease,opacity .2s ease,border-color .2s ease,background .2s ease}
+button:active:not(:disabled){transform:scale(.97)}
+input{transition:border-color .2s ease}
+input:focus{outline:none;border-color:var(--a)}
+.sg{display:block;height:100%;background:var(--a)}
+.sg.gr{transform-origin:left;animation:grow .55s .12s cubic-bezier(.2,.7,.2,1) both}
+.sg.off{display:none}
+.anim>*:not([data-bar]):not(.og):not(.ol){animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.anim>*:nth-child(2){animation-delay:.04s}
+.anim>*:nth-child(3){animation-delay:.08s}
+.anim>*:nth-child(4){animation-delay:.12s}
+.anim>*:nth-child(5){animation-delay:.16s}
+.anim .opt{animation:up .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:.5s}
+.anim .opt:nth-child(1){animation-delay:0.080s}
+.anim .opt:nth-child(2){animation-delay:0.115s}
+.anim .opt:nth-child(3){animation-delay:0.150s}
+.anim .opt:nth-child(4){animation-delay:0.185s}
+.anim .opt:nth-child(5){animation-delay:0.220s}
+.anim .opt:nth-child(6){animation-delay:0.255s}
+.anim .opt:nth-child(7){animation-delay:0.290s}
+.anim .opt:nth-child(8){animation-delay:0.325s}
+.anim .opt:nth-child(9){animation-delay:0.360s}
+.anim .opt:nth-child(10){animation-delay:0.395s}
+.anim .opt:nth-child(11){animation-delay:0.430s}
+.anim .opt:nth-child(12){animation-delay:0.465s}
+.opt.on{animation:pop .25s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>

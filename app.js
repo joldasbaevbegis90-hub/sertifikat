@@ -43,6 +43,8 @@ kaa:{
   badTopic:"Tema nomeri (1-99) hám atın jazıń.",
   edit:"Ózgertiw", del:"Óshiriw",
   askDel:n=>`«${n}» temasın óshiresiz be? Usı temanıń videoları da óshedi.`,
+  delStu:"Oqıwshını óshiriw",
+  askDelStu:n=>`${n}: oqıwshını pútkilley óshiresiz be? Qayta tiklap bolmaydı.`,
   night:"Túngi rejim", day:"Kúndizgi rejim", sub:"Jazılıw", daysWord:" kún",
   wTitle:"Milliy sertifikat: matematikadan tayarlıq",
   wText:"Qısqasha video menen tanısıń, soń dizimnen ótiń.",
@@ -108,6 +110,8 @@ uz:{
   badTopic:"Mavzu raqami (1-99) va nomini yozing.",
   edit:"Oʻzgartirish", del:"Oʻchirish",
   askDel:n=>`«${n}» mavzusini oʻchirasizmi? Bu mavzuning videolari ham oʻchadi.`,
+  delStu:"Oʻquvchini oʻchirish",
+  askDelStu:n=>`${n}: oʻquvchini butunlay oʻchirasizmi? Qayta tiklab boʻlmaydi.`,
   night:"Tungi rejim", day:"Kunduzgi rejim", sub:"Obuna", daysWord:" kun",
   wTitle:"Milliy sertifikat: matematikadan tayyorgarlik",
   wText:"Qisqa video bilan tanishing, soʻng roʻyxatdan oʻting.",
@@ -178,7 +182,12 @@ $('#lang').onclick=()=>setLang(L==='uz'?'kaa':'uz');
 applyStatic();
 const tile=(cls,k,v)=>el('div',{className:'tl '+cls},el('span',{className:'k',textContent:k}),el('span',{className:'v'},String(v)));
 const pad=n=>String(n).padStart(2,'0');
-const opt=(label,sub,sel,fn,big)=>el('button',{type:'button',className:'opt'+(sel?' on':'')+(big?' big':''),onclick:fn},el('span',{textContent:label}),...(sub?[el('small',{textContent:sub})]:[]));
+const opt=(label,sub,sel,fn,big)=>{
+  const b=el('button',{type:'button',className:'opt'+(sel?' on':'')+(big?' big':'')},el('span',{textContent:label}),...(sub?[el('small',{textContent:sub})]:[]));
+  b.onclick=()=>{if(b.parentNode)b.parentNode.style.pointerEvents='none';b.classList.add('on');setTimeout(fn,220);};
+  return b;
+};
+const showA=(...n)=>{show(...n);const w=$('#view').firstChild;if(w)w.classList.add('anim');};
 const fmt=d=>{const x=new Date(d);return String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+x.getFullYear();};
 const daysLeft=d=>d?Math.max(0,Math.ceil((new Date(d)-Date.now())/864e5)):0;
 const ytId=u=>{u=(u||'').trim();if(!u)return '';if(/^[\w-]{11}$/.test(u))return u;
@@ -200,14 +209,14 @@ const logout=()=>el('button',{className:'ghost',textContent:T.logout,onclick:asy
 
 // ===== Kirish =====
 function langScreen(){
-  show(el('h2',{textContent:'Tildi tańlań · Tilni tanlang'}),
+  showA(el('h2',{textContent:'Tildi tańlań · Tilni tanlang'}),
     el('div',{className:'ol'},opt('Qaraqalpaqsha','',false,()=>setLang('kaa')),opt('Oʻzbekcha','',false,()=>setLang('uz'))));
 }
 async function welcome(){
   say('');
   const r=await db.from('settings').select('value').eq('key','intro_video').maybeSingle();
   const id=r.data&&r.data.value;
-  show(el('h2',{textContent:T.wTitle}),el('span',{className:'muted',textContent:T.wText}),
+  showA(el('h2',{textContent:T.wTitle}),el('span',{className:'muted',textContent:T.wText}),
     id?ytFrame(id,T.introTitle):el('div',{className:'card muted',textContent:T.introSoon}),
     el('button',{textContent:T.reg,onclick:()=>{R={};stepGrade();}}),
     el('button',{className:'ghost',textContent:T.login,onclick:loginView}));
@@ -226,20 +235,22 @@ function loginView(){
     if(!data.session) return say(T.checkMail);
     home();
   };
-  show(form,el('button',{className:'ghost',textContent:T.reg,onclick:()=>{R={};stepGrade();}}),el('button',{className:'ghost',textContent:T.back,onclick:welcome}));
+  showA(form,el('button',{className:'ghost',textContent:T.reg,onclick:()=>{R={};stepGrade();}}),el('button',{className:'ghost',textContent:T.back,onclick:welcome}));
 }
 
 // ===== Ro'yxatdan o'tish (bosqichma-bosqich) =====
 let R={};
 const SEGS=5;
 function bar(i,back){
-  return el('div',{style:'display:flex;gap:6px;align-items:center'},
+  const d=el('div',{style:'display:flex;gap:6px;align-items:center'},
     el('button',{type:'button',className:'tg',textContent:'‹',onclick:back,'aria-label':T.back}),
-    ...Array.from({length:SEGS},(_,k)=>el('i',{style:`flex:1;height:4px;border-radius:2px;background:${k<=i?'var(--a)':'var(--br)'}`})));
+    ...Array.from({length:SEGS},(_,k)=>el('i',{style:'flex:1;height:4px;border-radius:2px;background:var(--br);overflow:hidden'},
+      el('span',{className:'sg'+(k<i?'':(k===i?' gr':' off'))}))));
+  d.dataset.bar='1';return d;
 }
 function stepGrade(){
   say('');
-  show(bar(0,welcome),el('h2',{textContent:T.gradeQ}),el('span',{className:'muted',textContent:T.gradeHint}),
+  showA(bar(0,welcome),el('h2',{textContent:T.gradeQ}),el('span',{className:'muted',textContent:T.gradeHint}),
     el('div',{className:'og'},...GR.map(g=>opt(g,g==='A+'?T.gradeBest:'',R.grade===g,()=>{R.grade=g;stepExam();},true))));
 }
 const FALLBACK_EXAMS=[{code:'unknown',label_uz:'Hali bilmayman',label_kaa:'Ele bilmeymen',exam_from:null,exam_to:null}];
@@ -249,23 +260,23 @@ const examDates=x=>x.exam_from?`${fmt(x.exam_from).slice(0,5)} – ${fmt(x.exam_
 async function stepExam(){
   say('');
   const ex=await loadExams();
-  show(bar(1,stepGrade),el('h2',{textContent:T.examQ}),el('span',{className:'muted',textContent:T.examHint}),
+  showA(bar(1,stepGrade),el('h2',{textContent:T.examQ}),el('span',{className:'muted',textContent:T.examHint}),
     el('div',{className:'ol'},...ex.map(x=>opt(examLabel(x),examDates(x),R.exam===x.code,()=>{R.exam=x.code;stepRegion();}))));
 }
 function stepRegion(){
   say('');
-  show(bar(2,stepExam),el('h2',{textContent:T.regionQ}),
+  showA(bar(2,stepExam),el('h2',{textContent:T.regionQ}),
     el('div',{className:'og'},...REG.map(r=>opt(L==='uz'?r.uz:r.kaa,'',R.region===r.c,()=>{R.region=r.c;R.district='';(r.c==='other')?stepHeard():stepDistrict();}))));
 }
 function stepDistrict(){
   say('');
   const r=REG.find(x=>x.c===R.region);
-  show(bar(2,stepRegion),el('h2',{textContent:T.districtQ}),el('span',{className:'muted',textContent:L==='uz'?r.uz:r.kaa}),
+  showA(bar(2,stepRegion),el('h2',{textContent:T.districtQ}),el('span',{className:'muted',textContent:L==='uz'?r.uz:r.kaa}),
     el('div',{className:'og'},...r.d.map(n=>opt(n,'',R.district===n,()=>{R.district=n;stepHeard();}))));
 }
 function stepHeard(){
   say('');
-  show(bar(3,()=>R.region==='other'?stepRegion():stepDistrict()),el('h2',{textContent:T.heardQ}),
+  showA(bar(3,()=>R.region==='other'?stepRegion():stepDistrict()),el('h2',{textContent:T.heardQ}),
     el('div',{className:'ol'},...HEARD().map(h=>opt(h[1],'',R.heard===h[0],()=>{R.heard=h[0];stepForm();}))));
 }
 const digits=v=>{let d=String(v).replace(/\D/g,'');if(d.length>9)d=d.slice(-9);return d;};
@@ -300,7 +311,7 @@ function stepForm(){
     if(!data.session) return say(T.checkMail);
     home();
   };
-  show(bar(4,stepHeard),el('h2',{textContent:T.contactsQ}),form);
+  showA(bar(4,stepHeard),el('h2',{textContent:T.contactsQ}),form);
 }
 
 // ===== Bosh sahifa =====
@@ -461,6 +472,9 @@ async function teacher(q=''){
         off.onclick=()=>act(off,()=>db.rpc('deactivate_student',{student:x.id}),T.askClose(x.full_name));
         kids.push(off);
       }
+      const rm=el('button',{className:'ghost',style:'border-color:#F87171;color:#F87171',textContent:T.delStu});
+      rm.onclick=()=>act(rm,()=>db.rpc('delete_student',{student:x.id}),T.askDelStu(x.full_name));
+      kids.push(rm);
       return el('div',{className:'card'},...kids);
     }));
   };
