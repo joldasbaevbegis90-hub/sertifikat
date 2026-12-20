@@ -65,7 +65,26 @@ kaa:{
   passShort:"Parol keminde 8 belgi bolsın.",
   needConsent:"Razılıq belgisin qoyıń.", needName:"Atı-familiyańızdı jazıń.",
   introTitle:"Kurs haqqında video", introHint:"Dizimnen ótiwden aldın kórsetiledi.",
-  gradeL:"Daraje", examL:"Imtihan", heardL:"Qayerden bildi", parentL:"Úydegiler"
+  gradeL:"Daraje", examL:"Imtihan", heardL:"Qayerden bildi", parentL:"Úydegiler",
+  etTitle:"Kirisiw testi", etInfo:"30 soraw · 1 saat 10 minut · ótiw bali 60%",
+  etWhy:"Test bilim dárejeńizdi anıqlaydı. Testti baslaǵannan keyin waqıt toqtamaydı.",
+  etNow:"Házir isleymen", etLater:"Keyinirek", etStart:"Testti baslaw", etContinue:"Dawam etiw",
+  etLeft:"Qalǵan waqıt", etNone:"Testti áli tapsırmadıńız", etOpen:"Test dawam etpekte",
+  etPass:"Tábrik, testten óttińiz!", etFail:"Bul gezde ótpedińiz. Tayarlanıp, qayta tapsırıń.",
+  etRetry:x=>`Qayta tapsırıw: ${x} den keyin`,
+  etNoQ:"Test sorawları áli tayın emes. Keyinirek urınıp kóriń.",
+  etScore:(c,t)=>`${c} / ${t} (${t?Math.round(c*100/t):0}%)`,
+  qOf:(i,n)=>`${i} / ${n}`, prev:"Aldınǵı", next:"Keyingi", finish:"Juwmaqlaw",
+  askFinish:n=>`${n} soraw juwapsız qaldı. Juwmaqlaysız ba?`, askFinish0:"Testti juwmaqlaysız ba?",
+  timeUp:"Waqıt pitti. Test jiberildi.", toCab:"Kabinetke", byTopic:"Temalar boyınsha",
+  fAll:"Barlıǵı", fPass:"Ótti", fFail:"Ótpedi", fNone:"Tapsırmaǵan",
+  etLineNone:"Kirisiw testi: tapsırmaǵan", etLineOpen:"Kirisiw testi: islep atır",
+  etLineDone:(c,t,p)=>`${p?'✓':'✗'} Kirisiw testi: ${c}/${t}`,
+  call:"Qońıraw", tg:"Telegram", callParent:"Úydegilerge qońıraw",
+  qTitle:"Sorawlar", qFile:"Excel yamasa CSV fayl", qFormat:"Baǵanalar: tema, soraw, A, B, C, D, juwap (A-D)",
+  qFound:n=>`${n} soraw tabıldı`, qUpload:"Júklew", qUploaded:n=>`${n} soraw júklendi.`,
+  qBad:(n,w)=>`${n}-qator: ${w}`, qW1:"tema nomeri qáte yamasa joq", qW2:"juwap A-D bolıwı kerek", qW3:"soraw yamasa variant bos",
+  qDel:"Óshiriw", qAskDel:n=>`${n}-tema sorawların pútkilley óshiresiz be?`, qCount:n=>`${n} soraw`
 },
 uz:{
   title:"Ustoz: Begis Joldasbaev",
@@ -132,7 +151,26 @@ uz:{
   passShort:"Parol kamida 8 belgi boʻlsin.",
   needConsent:"Rozilik belgisini qoʻying.", needName:"Ism-familiyangizni yozing.",
   introTitle:"Kurs haqida video", introHint:"Roʻyxatdan oʻtishdan oldin koʻrsatiladi.",
-  gradeL:"Daraja", examL:"Imtihon", heardL:"Qayerdan bilgan", parentL:"Uydagilar"
+  gradeL:"Daraja", examL:"Imtihon", heardL:"Qayerdan bilgan", parentL:"Uydagilar",
+  etTitle:"Kirish testi", etInfo:"30 ta savol · 1 soat 10 daqiqa · oʻtish bali 60%",
+  etWhy:"Test bilim darajangizni aniqlaydi. Test boshlangach vaqt toʻxtamaydi.",
+  etNow:"Hozir ishlayman", etLater:"Keyinroq", etStart:"Testni boshlash", etContinue:"Davom etish",
+  etLeft:"Qolgan vaqt", etNone:"Testni hali topshirmadingiz", etOpen:"Test davom etmoqda",
+  etPass:"Tabriklaymiz, testdan oʻtdingiz!", etFail:"Bu safar oʻtmadingiz. Tayyorlanib, qayta topshiring.",
+  etRetry:x=>`Qayta topshirish: ${x} dan keyin`,
+  etNoQ:"Test savollari hali tayyor emas. Keyinroq urinib koʻring.",
+  etScore:(c,t)=>`${c} / ${t} (${t?Math.round(c*100/t):0}%)`,
+  qOf:(i,n)=>`${i} / ${n}`, prev:"Oldingi", next:"Keyingi", finish:"Yakunlash",
+  askFinish:n=>`${n} ta savol javobsiz qoldi. Yakunlaysizmi?`, askFinish0:"Testni yakunlaysizmi?",
+  timeUp:"Vaqt tugadi. Test yuborildi.", toCab:"Kabinetga", byTopic:"Mavzular boʻyicha",
+  fAll:"Hammasi", fPass:"Oʻtdi", fFail:"Oʻtmadi", fNone:"Topshirmagan",
+  etLineNone:"Kirish testi: topshirmagan", etLineOpen:"Kirish testi: ishlayapti",
+  etLineDone:(c,t,p)=>`${p?'✓':'✗'} Kirish testi: ${c}/${t}`,
+  call:"Qoʻngʻiroq", tg:"Telegram", callParent:"Uydagilarga qoʻngʻiroq",
+  qTitle:"Savollar", qFile:"Excel yoki CSV fayl", qFormat:"Ustunlar: mavzu, savol, A, B, C, D, javob (A-D)",
+  qFound:n=>`${n} ta savol topildi`, qUpload:"Yuklash", qUploaded:n=>`${n} ta savol yuklandi.`,
+  qBad:(n,w)=>`${n}-qator: ${w}`, qW1:"mavzu raqami notoʻgʻri yoki yoʻq", qW2:"javob A-D boʻlishi kerak", qW3:"savol yoki variant boʻsh",
+  qDel:"Oʻchirish", qAskDel:n=>`${n}-mavzu savollarini butunlay oʻchirasizmi?`, qCount:n=>`${n} ta savol`
 }};
 let L=null;try{L=localStorage.getItem('lang');}catch(e){}
 if(L!=='kaa'&&L!=='uz') L=null;
@@ -196,6 +234,11 @@ const ytId=u=>{u=(u||'').trim();if(!u)return '';if(/^[\w-]{11}$/.test(u))return 
     else if(h.endsWith('youtube.com'))id=x.searchParams.get('v')||((x.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)||[])[1]||'');
     return /^[\w-]{11}$/.test(id)?id:null;}catch{return null;}};
 const ytFrame=(id,title)=>el('iframe',{src:`https://www.youtube-nocookie.com/embed/${id}?rel=0`,allow:'fullscreen; picture-in-picture',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin',title:title||'Video',style:'width:100%;aspect-ratio:16/9;border:0;border-radius:16px'});
+
+let fresh=false,timerId=null;
+const mmss=ms=>{const t=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(t/60))+':'+pad(t%60);};
+const fmtDT=iso=>{const x=new Date(iso);return pad(x.getDate())+'.'+pad(x.getMonth()+1)+' '+pad(x.getHours())+':'+pad(x.getMinutes());};
+function math(n){if(window.renderMathInElement){try{renderMathInElement(n,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}catch(e){}}}
 
 // PWA
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -309,7 +352,7 @@ function stepForm(){
     go.disabled=false;
     if(error) return say(/already|registered/i.test(error.message)?T.emailUsed:T.err+error.message);
     if(!data.session) return say(T.checkMail);
-    home();
+    fresh=true;home();
   };
   showA(bar(4,stepHeard),el('h2',{textContent:T.contactsQ}),form);
 }
@@ -328,19 +371,114 @@ async function home(){
   if(error){say(T.profileFail+error.message);return show(logout());}
   if(!L&&(me.lang==='kaa'||me.lang==='uz')){L=me.lang;applyStatic();}
   say('');
+  if(fresh&&me.role==='student'){fresh=false;return entryIntro(me);}
   return me.role==='teacher'?teacher():student(me);
 }
 
 // ===== O'quvchi =====
+function entryIntro(me){
+  say('');
+  showA(el('h2',{textContent:T.etTitle}),
+    el('div',{className:'card'},el('strong',{textContent:T.etInfo}),el('span',{className:'muted',textContent:T.etWhy})),
+    el('button',{textContent:T.etNow,onclick:()=>startTest(me)}),
+    el('button',{className:'ghost',textContent:T.etLater,onclick:home}));
+}
+async function startTest(me){
+  say('');
+  const r=await db.rpc('start_entry_test');
+  if(r.error){
+    const m=r.error.message||'';
+    const w=m.match(/WAIT:(\S+)/);
+    if(w) say(T.etRetry(fmtDT(w[1])));
+    else if(m.includes('EMPTY')) say(T.etNoQ);
+    else say(T.err+m);
+    return home();
+  }
+  runTest(me,r.data);
+}
+function runTest(me,data){
+  clearInterval(timerId);
+  const qs=data.questions||[];
+  const key='ans_'+data.attempt_id;
+  let ans={};try{ans=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  const offset=new Date(data.now)-Date.now(),deadline=new Date(data.deadline);
+  let i=0,done=false;
+  const tm=el('span',{className:'tm'});
+  const tick=()=>{const r=deadline-(Date.now()+offset);tm.textContent=mmss(r);if(r<=0&&!done) finish(true);};
+  const finish=async auto=>{
+    if(done) return;done=true;clearInterval(timerId);say('');
+    const r=await db.rpc('submit_entry_test',{attempt:data.attempt_id,ans});
+    if(r.error){done=false;timerId=setInterval(tick,1000);return say(T.err+r.error.message);}
+    try{localStorage.removeItem(key);}catch(e){}
+    resultView(r.data,auto);
+  };
+  const draw=()=>{
+    const q=qs[i];
+    const body=(L==='kaa'&&q.body_kaa)?q.body_kaa:q.body;
+    const opts=['a','b','c','d'].map(k=>{
+      const K=k.toUpperCase();
+      const b=el('button',{type:'button',className:'qo'+(ans[q.id]===K?' on':'')},el('b',{textContent:K}),el('span',{textContent:q[k]}));
+      b.onclick=()=>{ans[q.id]=K;try{localStorage.setItem(key,JSON.stringify(ans));}catch(e){}draw();};
+      return b;
+    });
+    const last=i===qs.length-1;
+    const prev=el('button',{className:'ghost',textContent:T.prev,disabled:i===0,onclick:()=>{i--;draw();}});
+    const next=el('button',{textContent:last?T.finish:T.next,onclick:()=>{
+      if(!last){i++;draw();return;}
+      const un=qs.filter(x=>!ans[x.id]).length;
+      if(confirm(un?T.askFinish(un):T.askFinish0)) finish(false);
+    }});
+    const nav=el('div',{className:'qn'},...qs.map((x,k)=>{
+      const b=el('button',{type:'button',textContent:String(k+1),className:k===i?'cu':(ans[x.id]?'dn':'')});
+      b.onclick=()=>{i=k;draw();};return b;}));
+    show(el('div',{style:'display:flex;justify-content:space-between;align-items:center'},
+        el('strong',{textContent:T.qOf(i+1,qs.length)}),el('span',{className:'muted'},T.etLeft+': ',tm)),
+      el('div',{className:'card'},el('div',{className:'qb',textContent:body})),
+      ...opts,el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:10px'},prev,next),nav);
+    math($('#view'));
+    tick();
+  };
+  timerId=setInterval(tick,1000);
+  draw();
+}
+async function resultView(res,auto){
+  const {data:topics}=await db.from('topics').select('*').order('number');
+  if(auto) say(T.timeUp);
+  const bt=res.by_topic||{};
+  const rows=(topics||[]).filter(t=>bt[t.number]).map(t=>el('div',{className:'row'},
+    el('span',{textContent:`${t.number}. ${topicName(t)}`}),el('span',{className:'pc',textContent:`${bt[t.number].c}/${bt[t.number].t}`})));
+  showA(el('h2',{textContent:res.passed?T.etPass:T.etFail}),
+    el('div',{className:'bn'},tile('a',T.etTitle,T.etScore(res.correct,res.total)),tile('',T.byTopic,rows.length)),
+    ...rows,
+    el('button',{textContent:T.toCab,onclick:home}));
+}
+async function entryCard(me){
+  const r=await db.from('attempts').select('*').eq('user_id',me.id).eq('kind','entry').order('started_at',{ascending:false}).limit(1);
+  const a=(r.data||[])[0];
+  const kids=[el('strong',{textContent:T.etTitle})];
+  if(a&&!a.submitted_at&&new Date(a.deadline)>new Date()){
+    kids.push(el('span',{className:'muted',textContent:T.etOpen}),el('button',{textContent:T.etContinue,onclick:()=>startTest(me)}));
+  }else if(a&&a.submitted_at){
+    const next=new Date(new Date(a.submitted_at).getTime()+864e5);
+    kids.push(el('span',{textContent:T.etScore(a.correct,a.total)}),
+      el('span',{className:'muted',textContent:a.passed?T.etPass:T.etFail}));
+    if(next>new Date()) kids.push(el('span',{className:'muted',textContent:T.etRetry(fmtDT(next))}));
+    else kids.push(el('button',{textContent:T.etStart,onclick:()=>entryIntro(me)}));
+  }else{
+    kids.push(el('span',{className:'muted',textContent:T.etNone}),el('button',{textContent:T.etStart,onclick:()=>entryIntro(me)}));
+  }
+  return el('div',{className:'card'},...kids);
+}
 async function student(me){
-  const {data:topics,error}=await db.from('topics').select('*').order('number');
+  const [tp,ec]=await Promise.all([db.from('topics').select('*').order('number'),entryCard(me)]);
+  const topics=tp.data,error=tp.error;
   if(error) say(T.err+error.message);
   const list=topics||[];
   const days=daysLeft(me.paid_until);
   const nodes=[el('h2',{textContent:T.hello+me.full_name}),
     el('div',{className:'bn'},
       el('div',{className:'tl a'},el('span',{className:'k',textContent:T.sub}),el('span',{className:'v'},String(days),el('small',{textContent:T.daysWord}))),
-      tile('',T.topics,list.length))];
+      tile('',T.topics,list.length)),ec];
   if(!days) nodes.push(el('div',{className:'warn',textContent:T.subOff}));
   list.forEach(t=>nodes.push(days
     ?el('button',{className:'row',onclick:()=>topicView(t)},el('span',{className:'no',textContent:pad(t.number)}),el('span',{textContent:topicName(t)}),el('span',{className:'pc',textContent:'›'}))
@@ -418,14 +556,73 @@ function downloadCsv(list){
   const a=el('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),download:'oquvchilar-'+fmt(Date.now())+'.csv'});
   document.body.append(a);a.click();a.remove();
 }
-async function teacher(q=''){
-  const [s,t,ex,iv]=await Promise.all([
+function parseCsv(text){
+  text=text.replace(/^\uFEFF/,'');
+  const first=text.split(/\r?\n/)[0]||'';
+  const delim=[';','\t',','].map(d=>[d,first.split(d).length]).sort((x,y)=>y[1]-x[1])[0][0];
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+    else if(ch==='"') q=true;
+    else if(ch===delim){row.push(cur);cur='';}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);cur='';if(row.some(c=>c.trim()!==''))rows.push(row);row=[];}
+    else cur+=ch;
+  }
+  row.push(cur);if(row.some(c=>c.trim()!==''))rows.push(row);
+  return rows;
+}
+const loadXlsx=()=>new Promise((res,rej)=>{if(window.XLSX)return res();document.head.append(el('script',{src:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',onload:res,onerror:()=>rej(new Error(T.noNet))}));});
+async function readRows(f){
+  if(/\.xlsx?$/i.test(f.name)){
+    await loadXlsx();
+    const wb=XLSX.read(await f.arrayBuffer());
+    return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''}).filter(r=>r.some(c=>String(c).trim()!==''));
+  }
+  return parseCsv(await f.text());
+}
+function toQuestions(rows,validTopics){
+  if(!rows.length) return {err:T.none};
+  const cell=v=>String(v==null?'':v).trim();
+  let map={topic:0,body:1,a:2,b:3,c:4,d:5,correct:6,body_kaa:7,kind:-1},start=0;
+  if(!/^\d+$/.test(cell(rows[0][0]))){
+    start=1;map={topic:-1,body:-1,a:-1,b:-1,c:-1,d:-1,correct:-1,body_kaa:-1,kind:-1};
+    rows[0].forEach((h,k)=>{
+      const x=cell(h).toLowerCase();
+      if(/mavzu|tema|topic/.test(x)) map.topic=k;
+      else if(/(kaa|qaraqalpaq|qoraqalpoq|qq)/.test(x)&&/savol|soraw|question|body/.test(x)) map.body_kaa=k;
+      else if(/savol|soraw|question|body/.test(x)) map.body=k;
+      else if(/javob|juwap|answer|correct|kalit/.test(x)) map.correct=k;
+      else if(/tur|kind/.test(x)) map.kind=k;
+      else if(x==='a'||x==='b'||x==='c'||x==='d') map[x]=k;
+    });
+  }
+  const list=[];
+  for(let r=start;r<rows.length;r++){
+    const row=rows[r],no=r+1,g=k=>k<0?'':cell(row[k]);
+    const topic=parseInt(g(map.topic),10);
+    if(!validTopics.has(topic)) return {err:T.qBad(no,T.qW1)};
+    let c=g(map.correct).toUpperCase().slice(0,1);
+    if(/[1-4]/.test(c)) c='ABCD'[parseInt(c,10)-1];
+    if(!'ABCD'.includes(c)||!c) return {err:T.qBad(no,T.qW2)};
+    const o={topic,body:g(map.body),body_kaa:g(map.body_kaa),a:g(map.a),b:g(map.b),c:g(map.c),d:g(map.d),correct:c,kind:g(map.kind)};
+    if(!o.body||!o.a||!o.b||!o.c||!o.d) return {err:T.qBad(no,T.qW3)};
+    list.push(o);
+  }
+  return {list};
+}
+async function teacher(q='',flt='all'){
+  const [s,t,ex,iv,at,qc]=await Promise.all([
     db.from('profiles').select('*').eq('role','student'),
     db.from('topics').select('*').order('number'),
     loadExams(),
-    db.from('settings').select('value').eq('key','intro_video').maybeSingle()]);
+    db.from('settings').select('value').eq('key','intro_video').maybeSingle(),
+    db.from('attempts').select('user_id,correct,total,passed,submitted_at,started_at,deadline').eq('kind','entry').order('started_at',{ascending:false}),
+    db.rpc('question_counts')]);
   if(s.error||t.error) say(T.err+(s.error||t.error).message);
   const exMap={};ex.forEach(x=>{exMap[x.code]=examLabel(x);});
+  const last={};(at.data||[]).forEach(a=>{if(!last[a.user_id])last[a.user_id]=a;});
+  const etState=x=>{const a=last[x.id];if(!a)return 'none';if(a.submitted_at)return a.passed?'pass':'fail';return new Date(a.deadline)>new Date()?'open':'none';};
   const rank=x=>daysLeft(x.paid_until)||1e9;
   const list=(s.data||[]).slice().sort((x,y)=>rank(x)-rank(y)||new Date(y.created_at)-new Date(x.created_at));
   const topics=t.data||[];
@@ -439,23 +636,32 @@ async function teacher(q=''){
     b.disabled=true;
     const r=await fn();
     if(r.error){b.disabled=false;return say(T.err+r.error.message);}
-    say('');teacher(search.value);
+    say('');teacher(search.value,flt);
   };
+  const lnk=(href,text)=>el('a',{className:'lnk',href,textContent:text});
   const info=x=>{
     const out=[];
     const l1=[x.target_grade?`${T.gradeL}: ${x.target_grade}`:'',x.exam_choice?`${T.examL}: ${exMap[x.exam_choice]||x.exam_choice}`:''].filter(Boolean).join(' · ');
     if(l1) out.push(el('span',{className:'muted',textContent:l1}));
     const l2=[[regionName(x.region),x.district].filter(Boolean).join(', '),x.heard_from?`${T.heardL}: ${heardName(x.heard_from)}`:''].filter(Boolean).join(' · ');
     if(l2) out.push(el('span',{className:'muted',textContent:l2}));
+    const st=etState(x),a=last[x.id];
+    if(st==='pass'||st==='fail') out.push(el('span',{style:st==='fail'?'color:var(--w);font-weight:600':'font-weight:600',textContent:T.etLineDone(a.correct,a.total,st==='pass')}));
+    else out.push(el('span',{className:'muted',textContent:st==='open'?T.etLineOpen:T.etLineNone}));
     const ph=[];
-    if(x.phone) ph.push(el('a',{href:'tel:'+x.phone,textContent:x.phone,style:'color:inherit'}));
-    if(x.parent_phone) ph.push(el('span',{className:'muted',textContent:` · ${T.parentL}: `}),el('a',{href:'tel:'+x.parent_phone,textContent:x.parent_phone,style:'color:inherit'}));
-    if(ph.length) out.push(el('span',{style:'font-size:13px'},...ph));
+    if(x.phone) ph.push(lnk('tel:'+x.phone,T.call),lnk('https://t.me/'+x.phone,T.tg));
+    if(x.parent_phone) ph.push(lnk('tel:'+x.parent_phone,T.callParent));
+    if(x.phone||x.parent_phone) out.push(el('span',{className:'muted',textContent:[x.phone,x.parent_phone].filter(Boolean).join(' · ')}));
+    if(ph.length) out.push(el('div',{className:'lr'},...ph));
     return out;
   };
   const draw=()=>{
     const w=search.value.trim().toLowerCase();
-    const shown=list.filter(x=>!w||(x.full_name||'').toLowerCase().includes(w)||(x.email||'').toLowerCase().includes(w)||(x.phone||'').includes(w));
+    const shown=list.filter(x=>{
+      if(w&&!((x.full_name||'').toLowerCase().includes(w)||(x.email||'').toLowerCase().includes(w)||(x.phone||'').includes(w))) return false;
+      const st=etState(x);
+      return flt==='all'||(flt==='none'?(st==='none'||st==='open'):st===flt);
+    });
     box.replaceChildren(...(shown.length?shown:[el('div',{className:'muted',textContent:T.none})]).map(x=>{
       if(!x.id) return x;
       const d=daysLeft(x.paid_until);
@@ -479,6 +685,8 @@ async function teacher(q=''){
     }));
   };
   search.oninput=draw;draw();
+  const chips=el('div',{className:'chips'},...[['all',T.fAll],['pass',T.fPass],['fail',T.fFail],['none',T.fNone]].map(([k,l])=>
+    el('button',{type:'button',className:'chip'+(flt===k?' on':''),textContent:l,onclick:()=>teacher(search.value,k)})));
 
   const topicCards=topics.map(x=>{
     const b=el('button',{className:'ghost',textContent:x.hidden?T.showT:T.hide});
@@ -486,7 +694,7 @@ async function teacher(q=''){
       b.disabled=true;
       const r=await db.from('topics').update({hidden:!x.hidden}).eq('number',x.number).select();
       if(r.error||!(r.data||[]).length){b.disabled=false;return say(T.err+(r.error?r.error.message:T.unchanged));}
-      say('');teacher(search.value);
+      say('');teacher(search.value,flt);
     };
     return el('div',{className:x.hidden?'card locked':'card'},
       el('strong',{textContent:`${x.number}. ${topicName(x)}`}),
@@ -498,9 +706,48 @@ async function teacher(q=''){
         e.target.disabled=true;
         const r=await db.from('topics').delete().eq('number',x.number).select();
         if(r.error||!(r.data||[]).length){e.target.disabled=false;return say(T.err+(r.error?r.error.message:T.unchanged));}
-        say('');teacher(search.value);
+        say('');teacher(search.value,flt);
       }}));
   });
+
+  // Savollar bazasi
+  const cnt={};(qc.data||[]).forEach(r=>{cnt[r.topic]=Number(r.total);});
+  const qRows=topics.map(x=>{
+    const n=cnt[x.number]||0;
+    const del=el('button',{className:'ghost',style:'min-height:36px;padding:0 12px;font-size:13px;border-color:#F87171;color:#F87171',textContent:T.qDel});
+    del.onclick=async()=>{
+      if(!confirm(T.qAskDel(x.number))) return;
+      del.disabled=true;
+      const r=await db.from('questions').delete().eq('topic_number',x.number).select('id');
+      if(r.error){del.disabled=false;return say(T.err+r.error.message);}
+      say('');teacher(search.value,flt);
+    };
+    return el('div',{style:'display:flex;align-items:center;gap:8px;font-size:14px'},
+      el('span',{style:'flex:1',textContent:`${x.number}. ${topicName(x)}`}),el('span',{className:'muted',textContent:T.qCount(n)}),...(n?[del]:[]));
+  });
+  const file=el('input',{type:'file',accept:'.xlsx,.csv,.txt',style:'height:auto;padding:12px'});
+  const finfo=el('div',{className:'muted'});
+  const up=el('button',{textContent:T.qUpload,hidden:true});
+  let parsed=[];
+  file.onchange=async()=>{
+    say('');up.hidden=true;parsed=[];finfo.textContent='';
+    const f=file.files[0];if(!f) return;
+    try{
+      const r=toQuestions(await readRows(f),new Set(topics.map(x=>x.number)));
+      if(r.err){finfo.textContent=r.err;return;}
+      parsed=r.list;finfo.textContent=T.qFound(parsed.length);up.hidden=false;
+    }catch(e){finfo.textContent=T.err+(e.message||e);}
+  };
+  up.onclick=async()=>{
+    up.disabled=true;
+    for(let i=0;i<parsed.length;i+=200){
+      const r=await db.rpc('import_questions',{rows:parsed.slice(i,i+200)});
+      if(r.error){up.disabled=false;return say(T.err+r.error.message);}
+    }
+    up.disabled=false;say(T.qUploaded(parsed.length));teacher(search.value,flt);
+  };
+  const qCard=el('div',{className:'card'},el('strong',{textContent:T.qTitle}),...qRows,
+    el('span',{className:'muted',textContent:T.qFormat}),el('label',{},T.qFile,file),finfo,up);
 
   const nn=el('input',{type:'number',min:1,max:99,inputMode:'numeric',placeholder:T.tNum});
   const nk=el('input',{maxLength:150,placeholder:T.tNameKaa}),nu=el('input',{maxLength:150,placeholder:T.tNameUz});
@@ -511,7 +758,7 @@ async function teacher(q=''){
     nb.disabled=true;
     const r=await db.from('topics').insert({number:n,title,title_uz,hidden:true}).select();
     if(r.error||!(r.data||[]).length){nb.disabled=false;return say(T.err+(r.error?r.error.message:T.unchanged));}
-    say('');teacher(search.value);
+    say('');teacher(search.value,flt);
   };
   const addCard=el('div',{className:'card'},el('strong',{textContent:T.addTopic}),nn,nk,nu,nb);
 
@@ -532,8 +779,8 @@ async function teacher(q=''){
   show(el('h2',{textContent:`${T.students} (${list.length})`}),
     el('div',{className:'bn'},tile('a',T.active,active),tile('',T.inactive,list.length-active)),
     el('div',{className:soon?'warn':'muted',textContent:`${T.ends7}: ${soon}`}),
-    search,box,csv,
-    el('h2',{textContent:T.topics}),...topicCards,addCard,introCard,
+    chips,search,box,csv,
+    el('h2',{textContent:T.topics}),...topicCards,qCard,addCard,introCard,
     logout());
 }
 
