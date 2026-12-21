@@ -253,7 +253,7 @@ const $=s=>document.querySelector(s);
 const root=document.documentElement;
 function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n;}
 function say(t){$('#msg').textContent=t||'';$('#msg').hidden=!t;}
-const show=(...n)=>{clearInterval(vTimer);$('#view').replaceChildren(el('div',{style:'display:flex;flex-direction:column;gap:14px'},...n.filter(Boolean)));};
+const show=(...n)=>{clearInterval(vTimer);navHide();$('#view').replaceChildren(el('div',{style:'display:flex;flex-direction:column;gap:14px'},...n.filter(Boolean)));};
 function paintTheme(){const l=root.dataset.theme==='light';$('#theme').textContent=l?'☾':'☀';$('#theme').setAttribute('aria-label',l?T.night:T.day);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#F1EFEA':'#0A0A0B';}
 $('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}paintTheme();};
 function applyStatic(){
@@ -287,6 +287,30 @@ let fresh=false,timerId=null,vTimer=null,ME=null;
 const mmss=ms=>{const t=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(t/60))+':'+pad(t%60);};
 const fmtDT=iso=>{const x=new Date(iso);return pad(x.getDate())+'.'+pad(x.getMonth()+1)+' '+pad(x.getHours())+':'+pad(x.getMinutes());};
 function math(n){if(window.renderMathInElement){try{renderMathInElement(n,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}catch(e){}}}
+
+// ===== Pastki panel (ustoz) =====
+const ICONS={
+  stu:[['circle',{cx:9,cy:8,r:3.2}],['path',{d:'M3 19c0-3.2 2.7-5.2 6-5.2s6 2 6 5.2'}],['circle',{cx:17,cy:9,r:2.4}],['path',{d:'M16.5 14.2c2.6 0 4.5 1.6 4.5 4.3'}]],
+  top:[['path',{d:'M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5z'}],['path',{d:'M12 6.5v13'}]],
+  set:[['path',{d:'M4 7h9M17 7h3M4 17h3M11 17h9'}],['circle',{cx:15,cy:7,r:2.2}],['circle',{cx:9,cy:17,r:2.2}]]
+};
+function svgIcon(k){
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  ICONS[k].forEach(([tag,at])=>{const n=document.createElementNS(NS,tag);Object.entries(at).forEach(([a,v])=>n.setAttribute(a,v));svg.append(n);});
+  return svg;
+}
+function navHide(){const n=document.querySelector('#nav');if(n)n.hidden=true;document.body.classList.remove('hasnav');}
+function navShow(tab){
+  const n=document.querySelector('#nav');if(!n) return;
+  const labels={stu:T.tabStu,top:T.tabTop,set:T.tabSet};
+  n.querySelector('.bar').replaceChildren(...['stu','top','set'].map(k=>{
+    const b=el('button',{type:'button',className:'ni'+(k===tab?' on':''),'aria-label':labels[k]},svgIcon(k),el('span',{textContent:labels[k]}));
+    b.onclick=()=>{const si=document.querySelector('#view input[type=search]');teacher(si?si.value:'','all',k);};
+    return b;}));
+  n.hidden=false;document.body.classList.add('hasnav');
+}
 
 // PWA
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -756,6 +780,7 @@ function toQuestions(rows,validTopics){
   }
   return {list};
 }
+const showT=(tab,...n)=>{show(...n);navShow(tab);};
 const kindName=(k,a)=>k==='entry'?T.kEntry:T.kTopic(a.topic_number,a.position);
 async function studentDetail(x){
   say('');
@@ -865,15 +890,13 @@ async function teacher(q='',flt='all',tab='stu'){
   search.oninput=draw;draw();
   const chips=el('div',{className:'chips'},...[['all',T.fAll],['pass',T.fPass],['fail',T.fFail],['none',T.fNone]].map(([k,l])=>
     el('button',{type:'button',className:'chip'+(flt===k?' on':''),textContent:l,onclick:()=>teacher(search.value,k,'stu')})));
-  const tabs=el('div',{className:'chips'},...[['stu',T.tabStu],['top',T.tabTop],['set',T.tabSet]].map(([k,l])=>
-    el('button',{type:'button',className:'chip'+(tab===k?' on':''),textContent:l,onclick:()=>teacher(search.value,flt,k)})));
   const csv=el('button',{className:'ghost',textContent:T.csvBtn});
   csv.onclick=()=>downloadCsv(list);
-  const head=[el('h2',{textContent:tab==='stu'?`${T.students} (${list.length})`:(tab==='top'?T.tabTop:T.tabSet)}),tabs];
+  const head=[el('h2',{textContent:tab==='stu'?`${T.students} (${list.length})`:(tab==='top'?T.tabTop:T.tabSet)})];
 
   // ---- O'quvchilar yorlig'i
   if(tab==='stu'){
-    return show(...head,
+    return showT('stu',...head,
       el('div',{className:'bn'},tile('a',T.active,active),tile('',T.inactive,list.length-active)),
       el('div',{className:soon?'warn':'muted',textContent:`${T.ends7}: ${soon}`}),
       chips,search,box,csv,logout());
@@ -963,7 +986,7 @@ async function teacher(q='',flt='all',tab='stu'){
       say('');reload();
     };
     const addCard=el('div',{className:'card'},el('strong',{textContent:T.addTopic}),nn,nk,nu,nb);
-    return show(...head,...topicCards,qCard,addCard,logout());
+    return showT('top',...head,...topicCards,qCard,addCard,logout());
   }
 
   // ---- Sozlamalar yorlig'i
@@ -1029,7 +1052,7 @@ async function teacher(q='',flt='all',tab='stu'){
   };
   const exCards=ex.filter(x=>x.code!=='unknown'||true).map(x=>exCard({...x,exists:x.code!=='unknown'&&x.label_uz!==undefined}));
   const newEx=exCard({code:'e'+Date.now().toString(36),label_kaa:'',label_uz:'',exam_from:'',exam_to:'',sort:50,exists:false});
-  return show(...head,introCard,freeCard,
+  return showT('set',...head,introCard,freeCard,
     el('h2',{textContent:T.gtT}),el('span',{className:'muted',textContent:T.gtH}),...gCards,
     el('h2',{textContent:T.exT}),...exCards,el('strong',{textContent:T.exAdd}),newEx,logout());
 }
