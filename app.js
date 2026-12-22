@@ -629,7 +629,8 @@ function loadYT(){
 }
 async function videoView(t,v){
   say('');
-  const holder=el('div',{style:'aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000'});
+  const holder=el('div');
+  const wrap=el('div',{style:'width:100%;max-width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000'},holder);
   const status=el('div',{className:'muted',textContent:v.watched?T.vWatched:T.vWatching});
   const action=el('div',{style:'display:flex;flex-direction:column;gap:10px'});
   let marked=!!v.watched;
@@ -643,15 +644,15 @@ async function videoView(t,v){
     if(r.error){marked=false;return say(T.err+r.error.message);}
     v.watched=true;refresh();
   };
-  show(el('h2',{textContent:`${v.position}. ${v.title||T.vWord}`}),holder,status,action,
+  show(el('h2',{textContent:`${v.position}. ${v.title||T.vWord}`}),wrap,status,action,
     el('button',{className:'ghost',textContent:T.back,onclick:()=>topicView(t)}));
   refresh();
   try{
     await loadYT();
-    const player=new YT.Player(holder,{videoId:v.youtube_id,host:'https://www.youtube-nocookie.com',playerVars:{rel:0,playsinline:1}});
+    const player=new YT.Player(holder,{width:'100%',height:'100%',videoId:v.youtube_id,host:'https://www.youtube-nocookie.com',playerVars:{rel:0,playsinline:1}});
     vTimer=setInterval(()=>{try{const d=player.getDuration(),c=player.getCurrentTime();if(d>0&&c/d>=0.8){clearInterval(vTimer);mark();}}catch(e){}},2000);
   }catch(e){
-    holder.replaceChildren(ytFrame(v.youtube_id,v.title));
+    wrap.replaceChildren(ytFrame(v.youtube_id,v.title));
     if(!marked) action.prepend(el('button',{textContent:T.vManual,onclick:mark}));
   }
 }
