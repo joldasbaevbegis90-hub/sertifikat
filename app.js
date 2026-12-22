@@ -86,6 +86,7 @@ kaa:{
   qBad:(n,w)=>`${n}-qator: ${w}`, qW1:"tema nomeri qáte yamasa joq", qW2:"juwap A-D bolıwı kerek", qW3:"soraw yamasa variant bos",
   qDel:"Óshiriw", qAskDel:n=>`${n}-tema sorawların pútkilley óshiresiz be?`, qCount:n=>`${n} soraw`,
   tabStu:"Oqıwshılar", tabTop:"Temalar", tabSet:"Sazlawlar",
+  navHome:"Bas bet", navRes:"Nátiyjeler", resVideos:"Kórilgen videolar", resTests:"Ótilgen testler", resNone:"Áli nátiyje joq",
   vReq:"Kerek", vExtra:"Qosımsha",
   vProg:(w,n,p)=>`${w}/${n} video · ${p}/${n} test`,
   pdfBtn:"Mısallar (PDF)", pdfOpen:"PDF ashıw",
@@ -196,6 +197,7 @@ uz:{
   qBad:(n,w)=>`${n}-qator: ${w}`, qW1:"mavzu raqami notoʻgʻri yoki yoʻq", qW2:"javob A-D boʻlishi kerak", qW3:"savol yoki variant boʻsh",
   qDel:"Oʻchirish", qAskDel:n=>`${n}-mavzu savollarini butunlay oʻchirasizmi?`, qCount:n=>`${n} ta savol`,
   tabStu:"Oʻquvchilar", tabTop:"Mavzular", tabSet:"Sozlamalar",
+  navHome:"Asosiy", navRes:"Natijalar", resVideos:"Koʻrilgan videolar", resTests:"Oʻtilgan testlar", resNone:"Hali natija yoʻq",
   vReq:"Kerak", vExtra:"Qoʻshimcha",
   vProg:(w,n,p)=>`${w}/${n} video · ${p}/${n} test`,
   pdfBtn:"Misollar (PDF)", pdfOpen:"PDFni ochish",
@@ -292,6 +294,8 @@ function math(n){if(window.renderMathInElement){try{renderMathInElement(n,{delim
 const ICONS={
   stu:[['circle',{cx:9,cy:8,r:3.2}],['path',{d:'M3 19c0-3.2 2.7-5.2 6-5.2s6 2 6 5.2'}],['circle',{cx:17,cy:9,r:2.4}],['path',{d:'M16.5 14.2c2.6 0 4.5 1.6 4.5 4.3'}]],
   top:[['path',{d:'M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5z'}],['path',{d:'M12 6.5v13'}]],
+  home:[['path',{d:'M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z'}]],
+  res:[['path',{d:'M5 20v-8M12 20V5M19 20v-5'}]],
   set:[['path',{d:'M4 7h9M17 7h3M4 17h3M11 17h9'}],['circle',{cx:15,cy:7,r:2.2}],['circle',{cx:9,cy:17,r:2.2}]]
 };
 function svgIcon(k){
@@ -302,12 +306,13 @@ function svgIcon(k){
   return svg;
 }
 function navHide(){const n=document.querySelector('#nav');if(n)n.hidden=true;document.body.classList.remove('hasnav');}
-function navShow(tab){
+function navShow(tab,role){
   const n=document.querySelector('#nav');if(!n) return;
-  const labels={stu:T.tabStu,top:T.tabTop,set:T.tabSet};
-  n.querySelector('.bar').replaceChildren(...['stu','top','set'].map(k=>{
+  const labels={stu:T.tabStu,top:T.tabTop,set:T.tabSet,home:T.navHome,res:T.navRes};
+  const keys=role==='s'?['home','top','res']:['stu','top','set'];
+  n.querySelector('.bar').replaceChildren(...keys.map(k=>{
     const b=el('button',{type:'button',className:'ni'+(k===tab?' on':''),'aria-label':labels[k]},svgIcon(k),el('span',{textContent:labels[k]}));
-    b.onclick=()=>{const si=document.querySelector('#view input[type=search]');teacher(si?si.value:'','all',k);};
+    b.onclick=()=>{if(role==='s') student(ME,k);else{const si=document.querySelector('#view input[type=search]');teacher(si?si.value:'','all',k);}};
     return b;}));
   n.hidden=false;document.body.classList.add('hasnav');
 }
@@ -561,38 +566,49 @@ function adviceLines(list,prog,req,a,exam){
   if(pr.length&&pr.every(p=>p.videos>0&&p.watched>=p.videos)) out.push(T.advDone);
   return out.slice(0,5);
 }
-async function student(me){
-  const [tp,at,pg,gt,ex]=await Promise.all([
+async function student(me,tab='home'){
+  const [tp,at,pg,gt,ex,hs]=await Promise.all([
     db.from('topics').select('*').order('number'),
     db.from('attempts').select('*').eq('user_id',me.id).eq('kind','entry').order('started_at',{ascending:false}).limit(1),
     db.rpc('my_progress'),
     db.from('grade_topics').select('topic_number').eq('grade',me.target_grade||'-'),
-    loadExams()]);
+    loadExams(),
+    tab==='res'?db.from('attempts').select('*').eq('user_id',me.id).order('started_at',{ascending:false}).limit(30):Promise.resolve({data:[]})]);
   if(tp.error) say(T.err+tp.error.message);
   const list=tp.data||[];
   const prog={};(pg.data||[]).forEach(p=>{prog[p.topic]=p;});
   const req=new Set((gt.data||[]).map(r=>r.topic_number));
   const a=(at.data||[])[0];
-  const lines=adviceLines(list,prog,req,a,ex.find(x=>x.code===me.exam_choice));
   const days=daysLeft(me.paid_until);
   const ordered=list.slice().sort((x,y)=>(req.size?(req.has(y.number)-req.has(x.number)):0)||x.number-y.number);
-  const nodes=[el('h2',{textContent:T.hello+me.full_name}),
+  const rows=ordered.map(t=>{
+    const p=prog[t.number]||{videos:0,watched:0,passed:0};
+    return el('button',{className:'row',onclick:()=>topicView(t)},
+      el('span',{className:'no',textContent:pad(t.number)}),
+      el('span',{style:'flex:1;display:flex;flex-direction:column;gap:2px'},el('span',{textContent:topicName(t)}),
+        el('small',{textContent:T.vProg(p.watched,p.videos,p.passed)})),
+      el('span',{className:'pc',textContent:req.size?(req.has(t.number)?T.vReq:T.vExtra):'›'}));
+  });
+  if(tab==='top') return showS('top',el('h2',{textContent:T.topics}),...rows);
+  if(tab==='res'){
+    const all=Object.values(prog);
+    const sv=all.reduce((x,p)=>x+p.videos,0),sw=all.reduce((x,p)=>x+p.watched,0),sp=all.reduce((x,p)=>x+p.passed,0);
+    const done=(hs.data||[]).filter(x=>x.submitted_at).map(x=>el('div',{className:'row'},
+      el('span',{style:'flex:1;display:flex;flex-direction:column;gap:2px'},el('span',{textContent:kindName(x.kind,x)}),el('small',{textContent:fmtDT(x.submitted_at)})),
+      el('span',{className:'pc',textContent:`${x.passed?'✓':'✗'} ${x.correct}/${x.total}`})));
+    return showS('res',el('h2',{textContent:T.navRes}),
+      el('div',{className:'bn'},tile('a',T.resVideos,`${sw}/${sv}`),tile('',T.resTests,`${sp}/${sv}`)),
+      ...(done.length?done:[el('div',{className:'card muted',textContent:T.resNone})]));
+  }
+  const lines=adviceLines(list,prog,req,a,ex.find(x=>x.code===me.exam_choice));
+  showS('home',el('h2',{textContent:T.hello+me.full_name}),
     el('div',{className:'bn'},
       el('div',{className:'tl a'},el('span',{className:'k',textContent:T.sub}),el('span',{className:'v'},String(days),el('small',{textContent:T.daysWord}))),
       tile('',T.topics,list.length)),
     entryCardNode(me,a),
     lines.length?el('div',{className:'card'},el('strong',{textContent:T.advT}),...lines.map(l=>el('span',{className:'muted',textContent:l}))):null,
-    days?null:el('div',{className:'warn',textContent:T.subOff})];
-  ordered.forEach(t=>{
-    const p=prog[t.number]||{videos:0,watched:0,passed:0};
-    nodes.push(el('button',{className:'row',onclick:()=>topicView(t)},
-      el('span',{className:'no',textContent:pad(t.number)}),
-      el('span',{style:'flex:1;display:flex;flex-direction:column;gap:2px'},el('span',{textContent:topicName(t)}),
-        el('small',{textContent:T.vProg(p.watched,p.videos,p.passed)})),
-      el('span',{className:'pc',textContent:req.size?(req.has(t.number)?T.vReq:T.vExtra):'›'})));
-  });
-  nodes.push(logout());
-  show(...nodes);
+    days?null:el('div',{className:'warn',textContent:T.subOff}),
+    logout());
 }
 async function topicView(t){
   say('');
@@ -612,7 +628,7 @@ async function topicView(t){
   show(el('h2',{textContent:`${t.number}. ${topicName(t)}`}),
     ...(pdfLink?[el('a',{className:'lnk',href:pdfLink,target:'_blank',rel:'noopener',textContent:T.pdfBtn,style:'align-self:flex-start'})]:[]),
     ...(items.length?items:[el('div',{className:'card muted',textContent:T.soon})]),
-    el('button',{className:'ghost',textContent:T.back,onclick:home}));
+    el('button',{className:'ghost',textContent:T.back,onclick:()=>student(ME,'top')}));
 }
 let ytReady=null;
 function loadYT(){
@@ -781,7 +797,8 @@ function toQuestions(rows,validTopics){
   }
   return {list};
 }
-const showT=(tab,...n)=>{show(...n);navShow(tab);};
+const showT=(tab,...n)=>{show(...n);navShow(tab,'t');};
+const showS=(tab,...n)=>{show(...n);navShow(tab,'s');};
 const kindName=(k,a)=>k==='entry'?T.kEntry:T.kTopic(a.topic_number,a.position);
 async function studentDetail(x){
   say('');
