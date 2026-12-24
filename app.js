@@ -86,6 +86,27 @@ kaa:{
   qBad:(n,w)=>`${n}-qator: ${w}`, qW1:"tema nomeri qáte yamasa joq", qW2:"juwap A-D bolıwı kerek", qW3:"soraw yamasa variant bos",
   qDel:"Óshiriw", qAskDel:n=>`${n}-tema sorawların pútkilley óshiresiz be?`, qCount:n=>`${n} soraw`,
   tabStu:"Oqıwshılar", tabTop:"Temalar", tabSet:"Sazlawlar",
+  payT:"Tólem", payPrice:p=>`30 kún: ${p} swm`, payCard:"Karta nomeri", payCopy:"Kóshirip alıw", payCopied:"Kóshirildi ✓",
+  payHow:"Tólem qılıp, chektiń suwretin jiberiń. Ustaz tekserip, jazılıwdı aktivlestiredi.",
+  payDone:"Tólem qıldım", payNote:"Izoh (mindetli emes)", paySend:"Jiberiw", paySent:"Chek jiberildi. Ustaz tekseredi.",
+  payPending:"Kútilmekte", payOk:"Tastıyıqlandı", payNo:"Biykar etildi", payNoCfg:"Tólem maǵlıwmatları áli kiritilmegen.",
+  payPhoto:"Chek suwretin tańlań.", payMany:"Kútilip atırǵan chekler kóp. Ustaz tekserip bolǵansha kútiń.",
+  payQ:"Kútilgen tólemler", payApprove:"Tastıyıqlaw (30 kún)", payReject:"Biykar etiw", payView:"Chekti ashıw",
+  payReason:"Sebebi (mindetli emes)", payIncome:"Usı aydaǵı tabıs", payCur:"swm",
+  payCfgT:"Tólem sazlawları", payPriceIn:"Baha (30 kún), swm", payCardIn:"Karta nomeri", payHolderIn:"Karta iyesi",
+  navMock:"Mock", mockTitle:"Mock imtihanlar", mockNone:"Mock imtihanlar áli joq.",
+  mockInfo:(n,m)=>`${n} soraw · ${m} minut`, mockStart:"Imtihandı baslaw", mockContinue:"Dawam etiw",
+  mockLocked:"Mock ushın aktiv jazılıw kerek.", mockOnce:"Bul imtihandı tapsırıp boldıńız.",
+  mockBall:"Ball (shama menen)", mockLevel:"Daraje", mockRight:(c,t)=>`${c} / ${t} durıs`,
+  mockProv:"Ball keyinirek esaplanadı: ólshem ushın nátiyje jetkiliksiz.",
+  mockNote:"Ball shama menen, rásmiy nátiyje emes.", mockRating:"Reyting",
+  mockYou:(r,n)=>`Sizdiń orın: ${r} / ${n}`, mockWarn:"Imtihan waqtında toqtamaydı. Tayın bolǵanda baslań.",
+  mkTitle:"Mock imtihanlar", mkName:"Variant atı", mkMin:"Waqıt (minut)", mkFormat:"Baǵanalar: soraw, A, B, C, D, juwap (tártip boyınsha)",
+  mkImport:"Variantdı júklew", mkPub:"Járiyalaw", mkUnpub:"Jasırıw", mkPubOn:"Járiyalanǵan", mkPubOff:"Jasırın",
+  mkHist:"Eski nátiyjelerdi júklew (Excel)", mkSheet:"Varaq", mkRecal:"Ólshemdi jańalaw", mkNoCalib:"Ólshem joq",
+  mkCalib:(n,mu,sd)=>`Ólshem: ${n} adam · μ=${mu} · σ=${sd}`, mkFew:"Ólshem ushın keminde 20 adam kerek.",
+  mkRows:n=>`${n} qatar tabıldı`, mkRated:"Reyting (Excel)", mkRecalDone:"Ólshem jańalandı.", mkAttempts:n=>`${n} tapsırıw`,
+  mkHistN:n=>`${n} eski nátiyje`,
   navHome:"Bas bet", navRes:"Nátiyjeler", resVideos:"Kórilgen videolar", resTests:"Ótilgen testler", resNone:"Áli nátiyje joq",
   vReq:"Kerek", vExtra:"Qosımsha",
   vProg:(w,n,p)=>`${w}/${n} video · ${p}/${n} test`,
@@ -197,6 +218,27 @@ uz:{
   qBad:(n,w)=>`${n}-qator: ${w}`, qW1:"mavzu raqami notoʻgʻri yoki yoʻq", qW2:"javob A-D boʻlishi kerak", qW3:"savol yoki variant boʻsh",
   qDel:"Oʻchirish", qAskDel:n=>`${n}-mavzu savollarini butunlay oʻchirasizmi?`, qCount:n=>`${n} ta savol`,
   tabStu:"Oʻquvchilar", tabTop:"Mavzular", tabSet:"Sozlamalar",
+  payT:"Toʻlov", payPrice:p=>`30 kun: ${p} soʻm`, payCard:"Karta raqami", payCopy:"Nusxalash", payCopied:"Nusxalandi ✓",
+  payHow:"Toʻlovni qilib, chekning rasmini yuboring. Ustoz tekshirib, obunani faollashtiradi.",
+  payDone:"Toʻlov qildim", payNote:"Izoh (majburiy emas)", paySend:"Yuborish", paySent:"Chek yuborildi. Ustoz tekshiradi.",
+  payPending:"Kutilmoqda", payOk:"Tasdiqlandi", payNo:"Rad etildi", payNoCfg:"Toʻlov maʼlumotlari hali kiritilmagan.",
+  payPhoto:"Chek rasmini tanlang.", payMany:"Kutilayotgan cheklar koʻp. Ustoz tekshirib boʻlguncha kuting.",
+  payQ:"Kutilayotgan toʻlovlar", payApprove:"Tasdiqlash (30 kun)", payReject:"Rad etish", payView:"Chekni ochish",
+  payReason:"Sababi (majburiy emas)", payIncome:"Shu oydagi tushum", payCur:"soʻm",
+  payCfgT:"Toʻlov sozlamalari", payPriceIn:"Narx (30 kun), soʻm", payCardIn:"Karta raqami", payHolderIn:"Karta egasi",
+  navMock:"Mock", mockTitle:"Mock imtihonlar", mockNone:"Mock imtihonlar hali yoʻq.",
+  mockInfo:(n,m)=>`${n} ta savol · ${m} daqiqa`, mockStart:"Imtihonni boshlash", mockContinue:"Davom etish",
+  mockLocked:"Mock uchun faol obuna kerak.", mockOnce:"Bu imtihonni topshirib boʻlgansiz.",
+  mockBall:"Ball (taxminiy)", mockLevel:"Daraja", mockRight:(c,t)=>`${c} / ${t} toʻgʻri`,
+  mockProv:"Ball keyinroq hisoblanadi: meʼyor uchun natijalar yetarli emas.",
+  mockNote:"Ball taxminiy, rasmiy natija emas.", mockRating:"Reyting",
+  mockYou:(r,n)=>`Sizning oʻrningiz: ${r} / ${n}`, mockWarn:"Imtihon vaqti toʻxtamaydi. Tayyor boʻlganda boshlang.",
+  mkTitle:"Mock imtihonlar", mkName:"Variant nomi", mkMin:"Vaqt (daqiqa)", mkFormat:"Ustunlar: savol, A, B, C, D, javob (tartib bilan)",
+  mkImport:"Variantni yuklash", mkPub:"Eʼlon qilish", mkUnpub:"Yashirish", mkPubOn:"Eʼlon qilingan", mkPubOff:"Yashirin",
+  mkHist:"Eski natijalarni yuklash (Excel)", mkSheet:"Varaq", mkRecal:"Meʼyorni yangilash", mkNoCalib:"Meʼyor yoʻq",
+  mkCalib:(n,mu,sd)=>`Meʼyor: ${n} kishi · μ=${mu} · σ=${sd}`, mkFew:"Meʼyor uchun kamida 20 kishi kerak.",
+  mkRows:n=>`${n} qator topildi`, mkRated:"Reyting (Excel)", mkRecalDone:"Meʼyor yangilandi.", mkAttempts:n=>`${n} ta topshirgan`,
+  mkHistN:n=>`${n} ta eski natija`,
   navHome:"Asosiy", navRes:"Natijalar", resVideos:"Koʻrilgan videolar", resTests:"Oʻtilgan testlar", resNone:"Hali natija yoʻq",
   vReq:"Kerak", vExtra:"Qoʻshimcha",
   vProg:(w,n,p)=>`${w}/${n} video · ${p}/${n} test`,
@@ -296,6 +338,7 @@ const ICONS={
   top:[['path',{d:'M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5z'}],['path',{d:'M12 6.5v13'}]],
   home:[['path',{d:'M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z'}]],
   res:[['path',{d:'M5 20v-8M12 20V5M19 20v-5'}]],
+  mock:[['path',{d:'M8 4h8v5a4 4 0 0 1-8 0z'}],['path',{d:'M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6'}]],
   set:[['path',{d:'M4 7h9M17 7h3M4 17h3M11 17h9'}],['circle',{cx:15,cy:7,r:2.2}],['circle',{cx:9,cy:17,r:2.2}]]
 };
 function svgIcon(k){
@@ -308,8 +351,8 @@ function svgIcon(k){
 function navHide(){const n=document.querySelector('#nav');if(n)n.hidden=true;document.body.classList.remove('hasnav');}
 function navShow(tab,role){
   const n=document.querySelector('#nav');if(!n) return;
-  const labels={stu:T.tabStu,top:T.tabTop,set:T.tabSet,home:T.navHome,res:T.navRes};
-  const keys=role==='s'?['home','top','res']:['stu','top','set'];
+  const labels={stu:T.tabStu,top:T.tabTop,set:T.tabSet,home:T.navHome,res:T.navRes,mock:T.navMock};
+  const keys=role==='s'?['home','top','mock','res']:['stu','top','mock','set'];
   n.querySelector('.bar').replaceChildren(...keys.map(k=>{
     const b=el('button',{type:'button',className:'ni'+(k===tab?' on':''),'aria-label':labels[k]},svgIcon(k),el('span',{textContent:labels[k]}));
     b.onclick=()=>{if(role==='s') student(ME,k);else{const si=document.querySelector('#view input[type=search]');teacher(si?si.value:'','all',k);}};
@@ -567,13 +610,16 @@ function adviceLines(list,prog,req,a,exam){
   return out.slice(0,5);
 }
 async function student(me,tab='home'){
-  const [tp,at,pg,gt,ex,hs]=await Promise.all([
+  const [tp,at,pg,gt,ex,hs,mk,ps,pm]=await Promise.all([
     db.from('topics').select('*').order('number'),
     db.from('attempts').select('*').eq('user_id',me.id).eq('kind','entry').order('started_at',{ascending:false}).limit(1),
     db.rpc('my_progress'),
     db.from('grade_topics').select('topic_number').eq('grade',me.target_grade||'-'),
     loadExams(),
-    tab==='res'?db.from('attempts').select('*').eq('user_id',me.id).order('started_at',{ascending:false}).limit(30):Promise.resolve({data:[]})]);
+    tab==='res'?db.from('attempts').select('*').eq('user_id',me.id).order('started_at',{ascending:false}).limit(30):Promise.resolve({data:[]}),
+    tab==='mock'?db.rpc('mock_list'):Promise.resolve({data:[]}),
+    tab==='home'?db.from('settings').select('*').in('key',['price','pay_card','pay_holder']):Promise.resolve({data:[]}),
+    tab==='home'?db.from('payments').select('*').eq('user_id',me.id).order('created_at',{ascending:false}).limit(3):Promise.resolve({data:[]})]);
   if(tp.error) say(T.err+tp.error.message);
   const list=tp.data||[];
   const prog={};(pg.data||[]).forEach(p=>{prog[p.topic]=p;});
@@ -590,6 +636,16 @@ async function student(me,tab='home'){
       el('span',{className:'pc',textContent:req.size?(req.has(t.number)?T.vReq:T.vExtra):'›'}));
   });
   if(tab==='top') return showS('top',el('h2',{textContent:T.topics}),...rows);
+  if(tab==='mock'){
+    const vl=mk.data||[];
+    return showS('mock',el('h2',{textContent:T.mockTitle}),
+      ...(vl.length&&vl[0].locked?[el('div',{className:'warn',textContent:T.mockLocked})]:[]),
+      ...(vl.length?vl.map(v=>el('button',{className:'row',onclick:()=>mockIntro(v)},
+        el('span',{className:'no',textContent:'★'}),
+        el('span',{style:'flex:1;display:flex;flex-direction:column;gap:2px'},el('span',{textContent:v.name}),
+          el('small',{textContent:v.done?(v.score!=null?`${T.mockBall}: ${Number(v.score).toFixed(1)} · ${v.level}`:T.mockRight(v.correct,v.total)):T.mockInfo(v.n,v.minutes)})),
+        el('span',{className:'pc',textContent:'›'}))):[el('div',{className:'card muted',textContent:T.mockNone})]));
+  }
   if(tab==='res'){
     const all=Object.values(prog);
     const sv=all.reduce((x,p)=>x+p.videos,0),sw=all.reduce((x,p)=>x+p.watched,0),sp=all.reduce((x,p)=>x+p.passed,0);
@@ -608,7 +664,106 @@ async function student(me,tab='home'){
     entryCardNode(me,a),
     lines.length?el('div',{className:'card'},el('strong',{textContent:T.advT}),...lines.map(l=>el('span',{className:'muted',textContent:l}))):null,
     days?null:el('div',{className:'warn',textContent:T.subOff}),
+    (days<=7||(pm.data||[]).some(h=>h.status==='pending'))?payCardNode(me,Object.fromEntries((ps.data||[]).map(r=>[r.key,r.value])),pm.data||[]):null,
     logout());
+}
+const money=n=>Number(n||0).toLocaleString('ru-RU');
+function compressImage(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const k=Math.min(1,1600/Math.max(img.width,img.height));
+      const w=Math.round(img.width*k),h=Math.round(img.height*k);
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      c.toBlob(b=>{URL.revokeObjectURL(u);b?res(b):rej(new Error('img'));},'image/jpeg',0.8);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'));};
+    img.src=u;
+  });
+}
+function payCardNode(me,cfg,hist){
+  const price=cfg.price?Number(String(cfg.price).replace(/\D/g,'')):0;
+  const kids=[el('strong',{textContent:T.payT})];
+  if(!cfg.pay_card&&!price) kids.push(el('span',{className:'muted',textContent:T.payNoCfg}));
+  else{
+    if(price) kids.push(el('span',{textContent:T.payPrice(money(price))}));
+    if(cfg.pay_card){
+      kids.push(el('span',{style:'font-size:20px;font-weight:600',textContent:cfg.pay_card}));
+      if(cfg.pay_holder) kids.push(el('span',{className:'muted',textContent:cfg.pay_holder}));
+      const cp=el('button',{type:'button',className:'ghost',textContent:T.payCopy});
+      cp.onclick=async()=>{try{await navigator.clipboard.writeText(String(cfg.pay_card).replace(/\s/g,''));cp.textContent=T.payCopied;}catch(e){}};
+      kids.push(cp);
+    }
+    kids.push(el('span',{className:'muted',textContent:T.payHow}),el('button',{textContent:T.payDone,onclick:()=>payScreen(me)}));
+  }
+  hist.forEach(h=>kids.push(el('span',{className:'muted',textContent:`${fmtDT(h.created_at)} · ${h.status==='approved'?T.payOk:(h.status==='rejected'?T.payNo+(h.reject_reason?': '+h.reject_reason:''):T.payPending)}`})));
+  return el('div',{className:'card'},...kids);
+}
+function payScreen(me){
+  say('');
+  const fi=el('input',{type:'file',accept:'image/*',style:'height:auto;padding:12px'});
+  const note=el('input',{maxLength:300,placeholder:T.payNote});
+  const go=el('button',{textContent:T.paySend});
+  go.onclick=async()=>{
+    const f=fi.files[0];
+    if(!f) return say(T.payPhoto);
+    go.disabled=true;say('');
+    try{
+      const blob=await compressImage(f);
+      const path=`${me.id}/${Date.now()}.jpg`;
+      const u=await db.storage.from('receipts').upload(path,blob,{contentType:'image/jpeg'});
+      if(u.error) throw u.error;
+      const r=await db.rpc('submit_payment',{p_path:path,p_note:note.value.trim()});
+      if(r.error) throw r.error;
+      await student(me,'home');say(T.paySent);
+    }catch(e){go.disabled=false;const m=(e&&e.message)||String(e);say(m.includes('MANY')?T.payMany:T.err+m);}
+  };
+  showA(el('h2',{textContent:T.payDone}),el('div',{className:'card'},el('label',{},T.payPhoto,fi),note),go,
+    el('button',{className:'ghost',textContent:T.back,onclick:()=>student(me,'home')}));
+}
+function ratingNodes(r){
+  if(!r||!(r.top||[]).length) return [];
+  return [el('h2',{textContent:T.mockRating}),
+    ...r.top.map(x=>el('div',{className:'row'},el('span',{className:'no',textContent:String(x.rank)}),
+      el('span',{style:'flex:1',textContent:x.name||T.noName}),el('span',{className:'pc',textContent:`${Number(x.score).toFixed(1)} · ${x.level}`}))),
+    ...(r.my_rank?[el('div',{className:'card'},el('strong',{textContent:T.mockYou(r.my_rank,r.total)}))]:[])];
+}
+async function mockIntro(v){
+  say('');
+  if(v.done){
+    const r=await db.rpc('mock_rating',{vid:v.id});
+    return mockResult(v,{correct:v.correct,total:v.total,score:v.score,level:v.level,provisional:v.score==null},false,r.data);
+  }
+  showA(el('h2',{textContent:v.name}),
+    el('div',{className:'card'},el('strong',{textContent:T.mockInfo(v.n,v.minutes)}),el('span',{className:'muted',textContent:T.mockWarn}),el('span',{className:'muted',textContent:T.mockNote})),
+    ...(v.locked?[el('div',{className:'warn',textContent:T.mockLocked})]:[el('button',{textContent:v.open?T.mockContinue:T.mockStart,onclick:()=>mockStart(v)})]),
+    el('button',{className:'ghost',textContent:T.back,onclick:()=>student(ME,'mock')}));
+}
+async function mockStart(v){
+  say('');
+  const r=await db.rpc('start_mock',{vid:v.id});
+  if(r.error){
+    const m=r.error.message||'';
+    say(m.includes('SUB')?T.mockLocked:m.includes('EMPTY')?T.tNoQ:m.includes('DONE')?T.mockOnce:T.err+m);return;
+  }
+  if(r.data&&r.data.error){say(T.mockOnce);return student(ME,'mock');}
+  runTest(ME,r.data,{rpc:'submit_mock',done:(res,auto)=>mockDone(v,res,auto)});
+}
+async function mockDone(v,res,auto){
+  const r=res.provisional?{data:null}:await db.rpc('mock_rating',{vid:v.id});
+  mockResult(v,res,auto,r.data);
+}
+function mockResult(v,res,auto,rating){
+  if(auto) say(T.timeUp);
+  const tiles=res.score!=null
+    ?el('div',{className:'bn'},tile('a',T.mockBall,Number(res.score).toFixed(1)),tile('',T.mockLevel,res.level))
+    :el('div',{className:'bn'},tile('a',T.mockRight(res.correct,res.total),'—'),tile('',T.mockLevel,'—'));
+  showA(el('h2',{textContent:v.name}),tiles,
+    el('div',{className:'card'},el('strong',{textContent:T.mockRight(res.correct,res.total)}),
+      el('span',{className:'muted',textContent:res.score!=null?T.mockNote:T.mockProv})),
+    ...ratingNodes(rating),
+    el('button',{textContent:T.back,onclick:()=>student(ME,'mock')}));
 }
 async function topicView(t){
   say('');
@@ -766,6 +921,64 @@ async function readRows(f){
   }
   return parseCsv(await f.text());
 }
+async function readSheets(f){
+  if(/\.xlsx?$/i.test(f.name)){
+    await loadXlsx();
+    const wb=XLSX.read(await f.arrayBuffer());
+    return {names:wb.SheetNames,rows:n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})};
+  }
+  const rows=parseCsv(await f.text());
+  return {names:['CSV'],rows:()=>rows};
+}
+function histRows(rows,nq){
+  if(!rows.length) return [];
+  let cols=[];
+  rows[0].forEach((h,k)=>{if(/^v\d+$/i.test(String(h).trim())) cols.push(k);});
+  if(cols.length<nq) cols=Array.from({length:nq},(_,k)=>k+2);
+  cols=cols.slice(0,nq);
+  const out=[];
+  for(let r=1;r<rows.length;r++){
+    let str='',ok=true;
+    for(const c of cols){
+      const v=String(rows[r][c]==null?'':rows[r][c]).trim().toLowerCase();
+      if(v==='1'||v==='true') str+='1';else if(v==='0'||v==='false') str+='0';else{ok=false;break;}
+    }
+    if(ok&&str.length===nq) out.push(str);
+  }
+  return out;
+}
+function toMockQuestions(rows){
+  if(!rows.length) return {err:T.none};
+  const cell=v=>String(v==null?'':v).trim();
+  const isAns=v=>/^[A-Da-d1-4]$/.test(cell(v));
+  const start=isAns(rows[0][5])?0:1;
+  const list=[];
+  for(let r=start;r<rows.length;r++){
+    const row=rows[r],no=r+1;
+    let c=cell(row[5]).toUpperCase().slice(0,1);
+    if(/[1-4]/.test(c)) c='ABCD'[parseInt(c,10)-1];
+    if(!c||!'ABCD'.includes(c)) return {err:T.qBad(no,T.qW2)};
+    const o={body:cell(row[0]),a:cell(row[1]),b:cell(row[2]),c:cell(row[3]),d:cell(row[4]),correct:c,body_kaa:cell(row[6])};
+    if(!o.body||!o.a||!o.b||!o.c||!o.d) return {err:T.qBad(no,T.qW3)};
+    list.push(o);
+  }
+  return {list};
+}
+function saveCsv(rows,fname){
+  const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  const a=el('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),download:fname});
+  document.body.append(a);a.click();a.remove();
+}
+async function exportRating(v){
+  const r=await db.from('attempts').select('user_id,score,level,correct,total,submitted_at').eq('kind','mock').eq('variant_id',v.id).not('submitted_at','is',null).order('score',{ascending:false});
+  if(r.error) return say(T.err+r.error.message);
+  const ids=[...new Set((r.data||[]).map(a=>a.user_id))];
+  const p=ids.length?await db.from('profiles').select('id,full_name,phone').in('id',ids):{data:[]};
+  const pm={};(p.data||[]).forEach(x=>{pm[x.id]=x;});
+  const rows=[['#','F.I.O.','Telefon','Ball','Daraja','Toʻgʻri','Jami']];
+  (r.data||[]).forEach((a,i)=>{const u=pm[a.user_id]||{};rows.push([i+1,u.full_name||'',u.phone||'',a.score!=null?Number(a.score).toFixed(2):'',a.level||'',a.correct,a.total]);});
+  saveCsv(rows,'reyting-'+(v.name||'mock').replace(/[^\w-]+/g,'_')+'.csv');
+}
 function toQuestions(rows,validTopics){
   if(!rows.length) return {err:T.none};
   const cell=v=>String(v==null?'':v).trim();
@@ -799,7 +1012,7 @@ function toQuestions(rows,validTopics){
 }
 const showT=(tab,...n)=>{show(...n);navShow(tab,'t');};
 const showS=(tab,...n)=>{show(...n);navShow(tab,'s');};
-const kindName=(k,a)=>k==='entry'?T.kEntry:T.kTopic(a.topic_number,a.position);
+const kindName=(k,a)=>k==='entry'?T.kEntry:(k==='mock'?T.navMock:T.kTopic(a.topic_number,a.position));
 async function studentDetail(x){
   say('');
   const [vp,at,vs,tp,gt]=await Promise.all([
@@ -816,7 +1029,9 @@ async function studentDetail(x){
       el('small',{textContent:T.vProg(w[t.number]||0,vcount[t.number]||0,p[t.number]||0)}))));
   const done=(at.data||[]).filter(a=>a.submitted_at).map(a=>el('div',{className:'row'},
     el('span',{style:'flex:1;display:flex;flex-direction:column;gap:2px'},el('span',{textContent:kindName(a.kind,a)}),el('small',{textContent:fmtDT(a.submitted_at)})),
-    el('span',{className:'pc',textContent:`${a.passed?'✓':'✗'} ${a.correct}/${a.total}`})));
+    el('span',{className:'pc',textContent:a.kind==='mock'?`${a.score!=null?Number(a.score).toFixed(1)+' · '+a.level+' · ':''}${a.correct}/${a.total}`:`${a.passed?'✓':'✗'} ${a.correct}/${a.total}`}),
+    ...(a.kind==='mock'?[el('button',{className:'ghost',style:'min-height:34px;padding:0 12px;font-size:13px;border-color:#F87171;color:#F87171',textContent:'✕',
+      onclick:async()=>{if(!confirm(T.qDel+'?')) return;const r=await db.rpc('delete_attempt',{att:a.id});if(r.error) return say(T.err+r.error.message);studentDetail(x);}})]:[])));
   const ph=[];
   if(x.phone) ph.push(el('a',{className:'lnk',href:'tel:'+x.phone,textContent:T.call}),el('a',{className:'lnk',href:'https://t.me/'+x.phone,textContent:T.tg}));
   if(x.parent_phone) ph.push(el('a',{className:'lnk',href:'tel:'+x.parent_phone,textContent:T.callParent}));
@@ -827,15 +1042,17 @@ async function studentDetail(x){
     el('button',{className:'ghost',textContent:T.back,onclick:()=>teacher()}));
 }
 async function teacher(q='',flt='all',tab='stu'){
-  const [s,t,ex,st,at,qc,pd,gt]=await Promise.all([
+  const [s,t,ex,st,at,qc,pd,gt,mk,py]=await Promise.all([
     db.from('profiles').select('*').eq('role','student'),
     db.from('topics').select('*').order('number'),
     loadExams(),
-    db.from('settings').select('*').in('key',['intro_video','free_videos']),
+    db.from('settings').select('*').in('key',['intro_video','free_videos','price','pay_card','pay_holder']),
     db.from('attempts').select('user_id,correct,total,passed,submitted_at,started_at,deadline').eq('kind','entry').order('started_at',{ascending:false}),
     db.rpc('question_counts'),
     db.from('topic_pdfs').select('*'),
-    db.from('grade_topics').select('*')]);
+    db.from('grade_topics').select('*'),
+    tab==='mock'?db.rpc('mock_list'):Promise.resolve({data:[]}),
+    tab==='stu'?db.from('payments').select('*').order('created_at',{ascending:false}).limit(200):Promise.resolve({data:[]})]);
   if(s.error||t.error) say(T.err+(s.error||t.error).message);
   const setv={};(st.data||[]).forEach(r=>{setv[r.key]=r.value;});
   const pdfMap={};(pd.data||[]).forEach(r=>{pdfMap[r.topic_number]=r;});
@@ -910,13 +1127,41 @@ async function teacher(q='',flt='all',tab='stu'){
     el('button',{type:'button',className:'chip'+(flt===k?' on':''),textContent:l,onclick:()=>teacher(search.value,k,'stu')})));
   const csv=el('button',{className:'ghost',textContent:T.csvBtn});
   csv.onclick=()=>downloadCsv(list);
-  const head=[el('h2',{textContent:tab==='stu'?`${T.students} (${list.length})`:(tab==='top'?T.tabTop:T.tabSet)})];
+  const head=[el('h2',{textContent:tab==='stu'?`${T.students} (${list.length})`:(tab==='top'?T.tabTop:(tab==='mock'?T.mkTitle:T.tabSet))})];
 
   // ---- O'quvchilar yorlig'i
   if(tab==='stu'){
+    const pays=py.data||[];
+    const pend=pays.filter(p=>p.status==='pending');
+    const urls={};
+    if(pend.length){
+      const rs=await Promise.all(pend.slice(0,20).map(p=>db.storage.from('receipts').createSignedUrl(p.receipt_path,3600)));
+      pend.slice(0,20).forEach((p,i)=>{urls[p.id]=rs[i]&&rs[i].data?rs[i].data.signedUrl:null;});
+    }
+    const m0=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+    const income=pays.filter(p=>p.status==='approved'&&p.amount&&p.decided_at&&new Date(p.decided_at)>=m0).reduce((x,p)=>x+Number(p.amount),0);
+    const nameOf=id=>{const u=list.find(x=>x.id===id);return u?(u.full_name||T.noName):T.noName;};
+    const payCards=pend.map(p=>{
+      const ok=el('button',{textContent:T.payApprove});
+      ok.onclick=()=>act(ok,()=>db.rpc('approve_payment',{pid:p.id}),T.ask30(nameOf(p.user_id)));
+      const no=el('button',{className:'ghost',textContent:T.payReject});
+      no.onclick=async()=>{
+        const why=prompt(T.payReason,'');
+        if(why===null) return;
+        no.disabled=true;
+        const r=await db.rpc('reject_payment',{pid:p.id,reason:why});
+        if(r.error){no.disabled=false;return say(T.err+r.error.message);}
+        say('');reload();
+      };
+      return el('div',{className:'card'},el('strong',{textContent:nameOf(p.user_id)}),
+        el('span',{className:'muted',textContent:`${fmtDT(p.created_at)}${p.note?' · '+p.note:''}`}),
+        ...(urls[p.id]?[el('a',{className:'lnk',href:urls[p.id],target:'_blank',rel:'noopener',textContent:T.payView,style:'align-self:flex-start'})]:[]),ok,no);
+    });
     return showT('stu',...head,
       el('div',{className:'bn'},tile('a',T.active,active),tile('',T.inactive,list.length-active)),
       el('div',{className:soon?'warn':'muted',textContent:`${T.ends7}: ${soon}`}),
+      el('div',{className:'muted',textContent:`${T.payIncome}: ${money(income)} ${T.payCur}`}),
+      ...(payCards.length?[el('h2',{textContent:`${T.payQ} (${payCards.length})`}),...payCards]:[]),
       chips,search,box,csv,logout());
   }
 
@@ -1007,6 +1252,91 @@ async function teacher(q='',flt='all',tab='stu'){
     return showT('top',...head,...topicCards,qCard,addCard,logout());
   }
 
+  // ---- Mock yorlig'i
+  if(tab==='mock'){
+    const inpStyle='height:auto;padding:12px';
+    const vn=el('input',{maxLength:80,placeholder:T.mkName});
+    const vm=el('input',{type:'number',min:10,max:400,inputMode:'numeric',value:'150',placeholder:T.mkMin});
+    const vf=el('input',{type:'file',accept:'.xlsx,.csv,.txt',style:inpStyle});
+    const vi=el('div',{className:'muted'});
+    const vb=el('button',{textContent:T.mkImport,hidden:true});
+    let vrows=[];
+    vf.onchange=async()=>{
+      say('');vb.hidden=true;vrows=[];vi.textContent='';
+      const f=vf.files[0];if(!f) return;
+      try{
+        const sh=await readSheets(f);
+        const r=toMockQuestions(sh.rows(sh.names[0]));
+        if(r.err){vi.textContent=r.err;return;}
+        vrows=r.list;vi.textContent=T.qFound(vrows.length);vb.hidden=false;
+      }catch(e){vi.textContent=T.err+(e.message||e);}
+    };
+    vb.onclick=async()=>{
+      vb.disabled=true;
+      const r=await db.rpc('mock_import',{vname:vn.value.trim(),mins:parseInt(vm.value,10)||150,rows:vrows});
+      vb.disabled=false;
+      if(r.error) return say(T.err+r.error.message);
+      say(T.qUploaded(vrows.length));reload();
+    };
+    const newCard=el('div',{className:'card'},el('strong',{textContent:T.mkImport}),vn,el('label',{},T.mkMin,vm),
+      el('span',{className:'muted',textContent:T.mkFormat}),el('label',{},T.qFile,vf),vi,vb);
+    const selStyle='height:50px;border-radius:14px;border:1px solid var(--br);background:var(--bg);color:var(--t);padding:0 12px;font:inherit;width:100%';
+    const cards=(mk.data||[]).map(v=>{
+      const pub=el('button',{className:'ghost',textContent:v.published?T.mkUnpub:T.mkPub});
+      pub.onclick=async()=>{
+        const r=await db.from('mock_variants').update({published:!v.published}).eq('id',v.id).select();
+        if(r.error||!(r.data||[]).length) return say(T.err+(r.error?r.error.message:T.unchanged));
+        say('');reload();
+      };
+      const recal=el('button',{className:'ghost',textContent:T.mkRecal});
+      recal.onclick=async()=>{
+        recal.disabled=true;
+        const r=await db.rpc('mock_recalibrate',{vid:v.id});
+        recal.disabled=false;
+        if(r.error) return say((r.error.message||'').includes('FEW')?T.mkFew:T.err+r.error.message);
+        say(T.mkRecalDone);reload();
+      };
+      const hf=el('input',{type:'file',accept:'.xlsx,.csv,.txt',style:inpStyle});
+      const hsel=el('select',{hidden:true,style:selStyle});
+      const hinfo=el('div',{className:'muted'});
+      const hup=el('button',{className:'ghost',textContent:T.qUpload,hidden:true});
+      let sh=null,hr=[];
+      const parseSheet=()=>{hr=histRows(sh.rows(hsel.value||sh.names[0]),v.n);hinfo.textContent=T.mkRows(hr.length);hup.hidden=!hr.length;};
+      hf.onchange=async()=>{
+        say('');hup.hidden=true;hr=[];hinfo.textContent='';hsel.hidden=true;
+        const f=hf.files[0];if(!f) return;
+        try{
+          sh=await readSheets(f);
+          hsel.replaceChildren(...sh.names.map(n=>el('option',{value:n,textContent:n})));
+          hsel.hidden=sh.names.length<2;parseSheet();
+        }catch(e){hinfo.textContent=T.err+(e.message||e);}
+      };
+      hsel.onchange=parseSheet;
+      hup.onclick=async()=>{
+        hup.disabled=true;
+        const r=await db.rpc('mock_import_hist',{vid:v.id,rows:hr});
+        hup.disabled=false;
+        if(r.error) return say(T.err+r.error.message);
+        say(T.saved);reload();
+      };
+      const del=el('button',{className:'ghost',style:'border-color:#F87171;color:#F87171',textContent:T.qDel});
+      del.onclick=async()=>{
+        if(!confirm(T.qDel+': '+v.name+'?')) return;
+        const r=await db.from('mock_variants').delete().eq('id',v.id).select();
+        if(r.error) return say(T.err+r.error.message);
+        say('');reload();
+      };
+      const lines=[T.mockInfo(v.n,v.minutes)+' · '+(v.published?T.mkPubOn:T.mkPubOff),
+        v.calib_n!=null?T.mkCalib(v.calib_n,Number(v.mu).toFixed(2),Number(v.sigma).toFixed(2)):T.mkNoCalib,
+        [v.hist>0?T.mkHistN(v.hist):'',T.mkAttempts(v.attempts)].filter(Boolean).join(' · ')];
+      return el('div',{className:'card'},el('strong',{textContent:v.name}),
+        ...lines.map(l=>el('span',{className:'muted',textContent:l})),
+        pub,recal,el('button',{className:'ghost',textContent:T.mkRated,onclick:()=>exportRating(v)}),
+        el('label',{style:'font-weight:400;font-size:13px'},T.mkHist,hf),hsel,hinfo,hup,del);
+    });
+    return showT('mock',...head,newCard,...cards,logout());
+  }
+
   // ---- Sozlamalar yorlig'i
   const il=el('input',{placeholder:T.vLink,value:setv.intro_video?'https://youtu.be/'+setv.intro_video:''});
   const ib=el('button',{textContent:T.save});
@@ -1018,6 +1348,17 @@ async function teacher(q='',flt='all',tab='stu'){
     ib.disabled=false;say(r.error?T.err+r.error.message:T.saved);
   };
   const introCard=el('div',{className:'card'},el('strong',{textContent:T.introTitle}),el('span',{className:'muted',textContent:T.introHint}),il,ib);
+
+  const pp=el('input',{inputMode:'numeric',placeholder:T.payPriceIn,value:setv.price||''});
+  const pc=el('input',{placeholder:T.payCardIn,value:setv.pay_card||'',maxLength:30});
+  const ph=el('input',{placeholder:T.payHolderIn,value:setv.pay_holder||'',maxLength:60});
+  const pb=el('button',{textContent:T.save});
+  pb.onclick=async()=>{
+    pb.disabled=true;
+    const r=await db.from('settings').upsert([{key:'price',value:pp.value.trim()},{key:'pay_card',value:pc.value.trim()},{key:'pay_holder',value:ph.value.trim()}],{onConflict:'key'});
+    pb.disabled=false;say(r.error?T.err+r.error.message:T.saved);
+  };
+  const payCfg=el('div',{className:'card'},el('strong',{textContent:T.payCfgT}),pp,pc,ph,pb);
 
   const fi=el('input',{type:'number',min:0,max:99,inputMode:'numeric',value:setv.free_videos||'0'});
   const fb=el('button',{textContent:T.save});
@@ -1070,7 +1411,7 @@ async function teacher(q='',flt='all',tab='stu'){
   };
   const exCards=ex.filter(x=>x.code!=='unknown'||true).map(x=>exCard({...x,exists:x.code!=='unknown'&&x.label_uz!==undefined}));
   const newEx=exCard({code:'e'+Date.now().toString(36),label_kaa:'',label_uz:'',exam_from:'',exam_to:'',sort:50,exists:false});
-  return showT('set',...head,introCard,freeCard,
+  return showT('set',...head,payCfg,introCard,freeCard,
     el('h2',{textContent:T.gtT}),el('span',{className:'muted',textContent:T.gtH}),...gCards,
     el('h2',{textContent:T.exT}),...exCards,el('strong',{textContent:T.exAdd}),newEx,logout());
 }
