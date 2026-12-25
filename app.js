@@ -94,6 +94,11 @@ kaa:{
   payQ:"Kútilgen tólemler", payApprove:"Tastıyıqlaw (30 kún)", payReject:"Biykar etiw", payView:"Chekti ashıw",
   payReason:"Sebebi (mindetli emes)", payIncome:"Usı aydaǵı tabıs", payCur:"swm",
   payCfgT:"Tólem sazlawları", payPriceIn:"Baha (30 kún), swm", payCardIn:"Karta nomeri", payHolderIn:"Karta iyesi",
+  navChat:"Chat", chatRules:"Qaǵıydalar: izzet penen jazıń. Silteme hám reklama jiberiw mánisiz. Ustaz xabarlardı óshire hám shekley aladı.",
+  chatPlaceholder:"Xabar jazıń…", chatEmpty:"Áli xabar joq. Birinshi bolıp jazıń!", chatLocked:"Chat ushın aktiv jazılıw kerek.",
+  chatRate:"Aste jazıń, kóp xabar jiberip atırsız.", chatLink:"Silteme jiberiw mánisiz.", chatMutedMe:"Siz chattan sheklengensiz.",
+  chatDelete:"Óshiriw", chatReport:"Shaǵım", chatReported:"Shaǵım jiberildi.", chatMute24:"24 saatqa sheklew", chatMutedDone:"Oqıwshı sheklendi.",
+  chatMuteUntil:d=>`Chat: ${d} ge shekem sheklengen`, chatUnmute:"Sheklewdi alıp taslaw", chatMuteBtn:"Chattan sheklew (24 saat)",
   navMock:"Mock", mockTitle:"Mock imtihanlar", mockNone:"Mock imtihanlar áli joq.",
   mockInfo:(n,m)=>`${n} soraw · ${m} minut`, mockStart:"Imtihandı baslaw", mockContinue:"Dawam etiw",
   mockLocked:"Mock ushın aktiv jazılıw kerek.", mockOnce:"Bul imtihandı tapsırıp boldıńız.",
@@ -226,6 +231,11 @@ uz:{
   payQ:"Kutilayotgan toʻlovlar", payApprove:"Tasdiqlash (30 kun)", payReject:"Rad etish", payView:"Chekni ochish",
   payReason:"Sababi (majburiy emas)", payIncome:"Shu oydagi tushum", payCur:"soʻm",
   payCfgT:"Toʻlov sozlamalari", payPriceIn:"Narx (30 kun), soʻm", payCardIn:"Karta raqami", payHolderIn:"Karta egasi",
+  navChat:"Chat", chatRules:"Qoidalar: hurmat bilan yozing. Havola va reklama yuborish mumkin emas. Ustoz xabarlarni oʻchirishi va cheklashi mumkin.",
+  chatPlaceholder:"Xabar yozing…", chatEmpty:"Hali xabar yoʻq. Birinchi boʻlib yozing!", chatLocked:"Chat uchun faol obuna kerak.",
+  chatRate:"Sekinroq yozing, juda koʻp xabar yuboryapsiz.", chatLink:"Havola yuborish mumkin emas.", chatMutedMe:"Siz chatdan cheklangansiz.",
+  chatDelete:"Oʻchirish", chatReport:"Shikoyat", chatReported:"Shikoyat yuborildi.", chatMute24:"24 soatga cheklash", chatMutedDone:"Oʻquvchi cheklandi.",
+  chatMuteUntil:d=>`Chat: ${d} gacha cheklangan`, chatUnmute:"Cheklovni olib tashlash", chatMuteBtn:"Chatdan cheklash (24 soat)",
   navMock:"Mock", mockTitle:"Mock imtihonlar", mockNone:"Mock imtihonlar hali yoʻq.",
   mockInfo:(n,m)=>`${n} ta savol · ${m} daqiqa`, mockStart:"Imtihonni boshlash", mockContinue:"Davom etish",
   mockLocked:"Mock uchun faol obuna kerak.", mockOnce:"Bu imtihonni topshirib boʻlgansiz.",
@@ -297,7 +307,7 @@ const $=s=>document.querySelector(s);
 const root=document.documentElement;
 function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n;}
 function say(t){$('#msg').textContent=t||'';$('#msg').hidden=!t;}
-const show=(...n)=>{clearInterval(vTimer);navHide();$('#view').replaceChildren(el('div',{style:'display:flex;flex-direction:column;gap:14px'},...n.filter(Boolean)));};
+const show=(...n)=>{clearInterval(vTimer);if(chatChan){try{db.removeChannel(chatChan);}catch(e){}chatChan=null;}navHide();$('#view').replaceChildren(el('div',{style:'display:flex;flex-direction:column;gap:14px'},...n.filter(Boolean)));};
 function paintTheme(){const l=root.dataset.theme==='light';$('#theme').textContent=l?'☾':'☀';$('#theme').setAttribute('aria-label',l?T.night:T.day);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#F1EFEA':'#0A0A0B';}
 $('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}paintTheme();};
 function applyStatic(){
@@ -327,7 +337,7 @@ const ytId=u=>{u=(u||'').trim();if(!u)return '';if(/^[\w-]{11}$/.test(u))return 
     return /^[\w-]{11}$/.test(id)?id:null;}catch{return null;}};
 const ytFrame=(id,title)=>el('iframe',{src:`https://www.youtube-nocookie.com/embed/${id}?rel=0`,allow:'fullscreen; picture-in-picture',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin',title:title||'Video',style:'width:100%;aspect-ratio:16/9;border:0;border-radius:16px'});
 
-let fresh=false,timerId=null,vTimer=null,ME=null;
+let fresh=false,timerId=null,vTimer=null,ME=null,chatChan=null;
 const mmss=ms=>{const t=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(t/60))+':'+pad(t%60);};
 const fmtDT=iso=>{const x=new Date(iso);return pad(x.getDate())+'.'+pad(x.getMonth()+1)+' '+pad(x.getHours())+':'+pad(x.getMinutes());};
 function math(n){if(window.renderMathInElement){try{renderMathInElement(n,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}catch(e){}}}
@@ -338,6 +348,7 @@ const ICONS={
   top:[['path',{d:'M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5z'}],['path',{d:'M12 6.5v13'}]],
   home:[['path',{d:'M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z'}]],
   res:[['path',{d:'M5 20v-8M12 20V5M19 20v-5'}]],
+  chat:[['path',{d:'M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'}]],
   mock:[['path',{d:'M8 4h8v5a4 4 0 0 1-8 0z'}],['path',{d:'M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6'}]],
   set:[['path',{d:'M4 7h9M17 7h3M4 17h3M11 17h9'}],['circle',{cx:15,cy:7,r:2.2}],['circle',{cx:9,cy:17,r:2.2}]]
 };
@@ -351,13 +362,17 @@ function svgIcon(k){
 function navHide(){const n=document.querySelector('#nav');if(n)n.hidden=true;document.body.classList.remove('hasnav');}
 function navShow(tab,role){
   const n=document.querySelector('#nav');if(!n) return;
-  const labels={stu:T.tabStu,top:T.tabTop,set:T.tabSet,home:T.navHome,res:T.navRes,mock:T.navMock};
-  const keys=role==='s'?['home','top','mock','res']:['stu','top','mock','set'];
+  const labels={stu:T.tabStu,top:T.tabTop,set:T.tabSet,home:T.navHome,res:T.navRes,mock:T.navMock,chat:T.navChat};
+  const keys=role==='s'?['home','top','mock','res','chat']:['stu','top','mock','chat','set'];
   n.querySelector('.bar').replaceChildren(...keys.map(k=>{
     const b=el('button',{type:'button',className:'ni'+(k===tab?' on':''),'aria-label':labels[k]},svgIcon(k),el('span',{textContent:labels[k]}));
     b.onclick=()=>{if(role==='s') student(ME,k);else{const si=document.querySelector('#view input[type=search]');teacher(si?si.value:'','all',k);}};
     return b;}));
   n.hidden=false;document.body.classList.add('hasnav');
+  if(tab==='chat') return;
+  let seen='';try{seen=localStorage.getItem('chat_seen')||'';if(!seen){seen=new Date().toISOString();localStorage.setItem('chat_seen',seen);}}catch(e){}
+  const cb=[...n.querySelectorAll('button.ni')][keys.indexOf('chat')];
+  if(db&&cb&&seen) db.from('messages').select('id',{count:'exact',head:true}).eq('room','main').eq('deleted',false).gt('created_at',seen).then(r=>{if(r&&r.count>0) cb.append(el('i',{className:'dot'}));}).catch(()=>{});
 }
 
 // PWA
@@ -610,6 +625,7 @@ function adviceLines(list,prog,req,a,exam){
   return out.slice(0,5);
 }
 async function student(me,tab='home'){
+  if(tab==='chat'){ME=me;return chatView('s');}
   const [tp,at,pg,gt,ex,hs,mk,ps,pm]=await Promise.all([
     db.from('topics').select('*').order('number'),
     db.from('attempts').select('*').eq('user_id',me.id).eq('kind','entry').order('started_at',{ascending:false}).limit(1),
@@ -721,6 +737,77 @@ function payScreen(me){
   };
   showA(el('h2',{textContent:T.payDone}),el('div',{className:'card'},el('label',{},T.payPhoto,fi),note),go,
     el('button',{className:'ghost',textContent:T.back,onclick:()=>student(me,'home')}));
+}
+const hhmm=iso=>{const x=new Date(iso);return pad(x.getHours())+':'+pad(x.getMinutes());};
+async function chatView(role){
+  say('');
+  const me=ME;
+  const canWrite=role==='t'||daysLeft(me.paid_until)>0;
+  const list=el('div',{className:'chatlist'});
+  const inp=el('input',{maxLength:1000,placeholder:T.chatPlaceholder,autocomplete:'off'});
+  const send=el('button',{type:'button',className:'send',textContent:'➤','aria-label':T.paySend});
+  let msgs=[],reports={},lastKey='',openId=null;
+  const draw=stick=>{
+    const near=(innerHeight+scrollY)>=document.body.scrollHeight-160;
+    let day='';const nodes=[];
+    if(!msgs.length) nodes.push(el('div',{className:'card muted',textContent:T.chatEmpty}));
+    msgs.forEach(m=>{
+      const d=fmt(m.created_at);
+      if(d!==day){day=d;nodes.push(el('div',{className:'day',textContent:d}));}
+      const mine=m.user_id===me.id;
+      const head=el('div',{className:'mh'},el('strong',{textContent:m.author}),el('small',{textContent:hhmm(m.created_at)}),
+        ...(role==='t'&&reports[m.id]?[el('small',{textContent:`⚠ ${reports[m.id]}`})]:[]));
+      const box=el('div',{className:'msg'+(mine?' me':'')+(m.is_teacher?' tch':'')},head,el('div',{className:'mb',textContent:m.body}));
+      if(openId===m.id){
+        const acts=el('div',{className:'acts'});
+        const run=async(fn,done)=>{const r=await fn();if(r.error) return say(T.err+r.error.message);say(done||'');openId=null;load();};
+        if(role==='t'||(mine&&Date.now()-new Date(m.created_at)<600000))
+          acts.append(el('button',{type:'button',textContent:T.chatDelete,onclick:e=>{e.stopPropagation();run(()=>db.rpc('delete_message',{mid:m.id}));}}));
+        if(!mine&&role==='s'&&!m.is_teacher)
+          acts.append(el('button',{type:'button',textContent:T.chatReport,onclick:e=>{e.stopPropagation();run(()=>db.rpc('report_message',{mid:m.id}),T.chatReported);}}));
+        if(role==='t'&&!mine&&!m.is_teacher)
+          acts.append(el('button',{type:'button',textContent:T.chatMute24,onclick:e=>{e.stopPropagation();if(confirm(T.chatMute24+'? '+m.author)) run(()=>db.rpc('mute_user',{target:m.user_id,hours:24,why:''}),T.chatMutedDone);}}));
+        if(acts.children.length) box.append(acts);
+      }
+      box.onclick=()=>{openId=openId===m.id?null:m.id;draw(false);};
+      nodes.push(box);
+    });
+    list.replaceChildren(...nodes);
+    if(stick||near) window.scrollTo(0,document.body.scrollHeight);
+  };
+  const load=async()=>{
+    const r=await db.from('messages').select('*').eq('room','main').eq('deleted',false).order('id',{ascending:false}).limit(60);
+    if(r.error) return;
+    const arr=(r.data||[]).slice().reverse();
+    if(role==='t'){
+      const rp=await db.from('chat_reports').select('message_id');
+      reports={};(rp.data||[]).forEach(x=>{reports[x.message_id]=(reports[x.message_id]||0)+1;});
+    }
+    const key=arr.map(m=>m.id).join(',')+'|'+Object.keys(reports).length+'|'+openId;
+    try{localStorage.setItem('chat_seen',new Date().toISOString());}catch(e){}
+    if(key===lastKey) return;
+    lastKey=key;msgs=arr;draw(false);
+  };
+  const doSend=async()=>{
+    const t=inp.value.trim();if(!t) return;
+    send.disabled=true;
+    const r=await db.rpc('send_message',{p_body:t,p_room:'main'});
+    send.disabled=false;
+    if(r.error){
+      const m=r.error.message||'';
+      return say(m.includes('RATE')?T.chatRate:m.includes('LINK')?T.chatLink:m.includes('MUTED')?T.chatMutedMe:m.includes('SUB')?T.chatLocked:T.err+m);
+    }
+    say('');inp.value='';await load();window.scrollTo(0,document.body.scrollHeight);
+  };
+  send.onclick=doSend;
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doSend();}};
+  show(el('h2',{textContent:T.navChat}),el('div',{className:'card muted',style:'font-size:13px',textContent:T.chatRules}),
+    ...(canWrite?[list,el('div',{className:'cin'},inp,send)]:[el('div',{className:'warn',textContent:T.chatLocked})]));
+  navShow('chat',role);
+  if(!canWrite) return;
+  await load();window.scrollTo(0,document.body.scrollHeight);
+  try{chatChan=db.channel('chat-main').on('postgres_changes',{event:'*',schema:'public',table:'messages'},()=>load()).subscribe();}catch(e){}
+  vTimer=setInterval(load,6000);
 }
 function ratingNodes(r){
   if(!r||!(r.top||[]).length) return [];
@@ -1015,12 +1102,13 @@ const showS=(tab,...n)=>{show(...n);navShow(tab,'s');};
 const kindName=(k,a)=>k==='entry'?T.kEntry:(k==='mock'?T.navMock:T.kTopic(a.topic_number,a.position));
 async function studentDetail(x){
   say('');
-  const [vp,at,vs,tp,gt]=await Promise.all([
+  const [vp,at,vs,tp,gt,cm]=await Promise.all([
     db.from('video_progress').select('*').eq('user_id',x.id),
     db.from('attempts').select('*').eq('user_id',x.id).order('started_at',{ascending:false}).limit(30),
     db.from('videos').select('topic_number,position'),
     db.from('topics').select('*').order('number'),
-    db.from('grade_topics').select('topic_number').eq('grade',x.target_grade||'-')]);
+    db.from('grade_topics').select('topic_number').eq('grade',x.target_grade||'-'),
+    db.from('chat_mutes').select('*').eq('user_id',x.id).maybeSingle()]);
   const req=new Set((gt.data||[]).map(r=>r.topic_number));
   const vcount={};(vs.data||[]).forEach(v=>{vcount[v.topic_number]=(vcount[v.topic_number]||0)+1;});
   const w={},p={};(vp.data||[]).forEach(r=>{if(r.watched)w[r.topic_number]=(w[r.topic_number]||0)+1;if(r.test_passed)p[r.topic_number]=(p[r.topic_number]||0)+1;});
@@ -1037,11 +1125,18 @@ async function studentDetail(x){
   if(x.parent_phone) ph.push(el('a',{className:'lnk',href:'tel:'+x.parent_phone,textContent:T.callParent}));
   show(el('h2',{textContent:x.full_name||T.noName}),
     el('div',{className:'card'},el('span',{className:'muted',textContent:[x.email,x.phone,x.parent_phone].filter(Boolean).join(' · ')}),...(ph.length?[el('div',{className:'lr'},...ph)]:[])),
+    (()=>{
+      const mu=cm.data&&new Date(cm.data.until)>new Date();
+      const b=el('button',{className:'ghost',textContent:mu?T.chatUnmute:T.chatMuteBtn});
+      b.onclick=async()=>{b.disabled=true;const r=mu?await db.rpc('unmute_user',{target:x.id}):await db.rpc('mute_user',{target:x.id,hours:24,why:''});if(r.error){b.disabled=false;return say(T.err+r.error.message);}say('');studentDetail(x);};
+      return el('div',{className:'card'},...(mu?[el('span',{className:'warn',textContent:T.chatMuteUntil(fmtDT(cm.data.until))})]:[]),b);
+    })(),
     el('h2',{textContent:T.topics}),...rows,
     el('h2',{textContent:T.dAtt}),...(done.length?done:[el('div',{className:'muted',textContent:T.none})]),
     el('button',{className:'ghost',textContent:T.back,onclick:()=>teacher()}));
 }
 async function teacher(q='',flt='all',tab='stu'){
+  if(tab==='chat') return chatView('t');
   const [s,t,ex,st,at,qc,pd,gt,mk,py]=await Promise.all([
     db.from('profiles').select('*').eq('role','student'),
     db.from('topics').select('*').order('number'),
